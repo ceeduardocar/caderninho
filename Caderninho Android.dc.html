@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Caderninho</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#030911">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<script src="./support.js"></script>
+<script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));</script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root,html[data-theme=dark]{color-scheme:dark;
+ --page:#030911;--bg:#030911;--ink:#EAF6FF;--onacc:#03121A;--grad:linear-gradient(135deg,#27EBCD,#4DA3FF);--bar:linear-gradient(90deg,#27EBCD,#4DA3FF,#8B7CFF);
+ --mut:#A5B8C7;--pos:#2BE8C9;--neg:#FF8FA3;--warn:#FFC46B;--vio:#B9AFFF;--cyan:#7FD8F5;--blue:#4DA3FF;
+ --inset:rgba(255,255,255,.06);--divider:rgba(255,255,255,.1);--chip:rgba(255,255,255,.07);--card:rgba(120,190,255,.07);
+ --chipblue:rgba(120,190,255,.14);--chippos:rgba(43,232,201,.14);--chipneg:rgba(255,143,163,.14);--chipwarn:rgba(255,196,107,.14);--chipvio:rgba(139,124,255,.16);--chipcyan:rgba(77,163,255,.14);
+ --edge:rgba(160,215,255,.12);--shd:rgba(0,0,0,.45);--hdr:rgba(3,9,17,.55);--sheet:rgba(9,20,36,.94);--sheetline:rgba(130,200,255,.18);
+ --snackbg:#EAF6FF;--snackink:#03121A;--snackact:#0A5A8F;--ind:rgba(80,200,255,.18);--opt:#0B1626;--ph:#7C93A6;--focus:#27EBCD;--focusbg:rgba(39,235,205,.08);
+ --ag1:#071A2A;--ag2:#030911;--ag3:#0B0A22;--ah1:#0FA79A;--ah2:#5B3FD6;--ah3:#1456B8;--ahue:80deg;--ao:.75;--gt1:#fff;--gt2:#27EBCD;--gt3:#8B7CFF;--wave:0}
+html[data-theme=light]{color-scheme:light;
+ --page:#EAF8F8;--bg:#EAF8F8;--ink:#0F3340;--onacc:#03292B;--grad:linear-gradient(135deg,#3CCDB8,#9BEBDD);--bar:linear-gradient(90deg,#0B6E74,#2CB9A5,#8FE3D3);
+ --mut:#4F7078;--pos:#0B7F75;--neg:#C23A4E;--warn:#8A5A00;--vio:#5B46C9;--cyan:#0B6E8A;--blue:#1F5FBF;
+ --inset:rgba(15,80,90,.06);--divider:rgba(15,80,90,.12);--chip:rgba(15,80,90,.07);--card:rgba(255,255,255,.7);
+ --chipblue:rgba(31,95,191,.1);--chippos:rgba(11,127,117,.12);--chipneg:rgba(194,58,78,.1);--chipwarn:rgba(138,90,0,.12);--chipvio:rgba(91,70,201,.12);--chipcyan:rgba(11,110,138,.1);
+ --edge:rgba(255,255,255,.85);--shd:rgba(10,80,90,.22);--hdr:rgba(234,248,248,.65);--sheet:rgba(246,253,253,.97);--sheetline:rgba(15,80,90,.14);
+ --snackbg:#0F3340;--snackink:#EAF8F8;--snackact:#9BEBDD;--ind:rgba(60,205,184,.25);--opt:#fff;--ph:#7C9AA2;--focus:#0B7F75;--focusbg:rgba(60,205,184,.12);
+ --ag1:#D6F2F0;--ag2:#F3FBFB;--ag3:#E2F5F6;--ah1:#8FE3D6;--ah2:#C9F0EC;--ah3:#A6DDF0;--ahue:20deg;--ao:.8;--gt1:#0F3340;--gt2:#0B6E74;--gt3:#2CB9A5;--wave:1}
+body{margin:0;background:var(--page);font-family:'Hanken Grotesk',system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:var(--pos)}a:hover{color:var(--blue)}
+button,input,select{font:inherit;color:inherit}
+input::placeholder{color:var(--ph)}
+input:focus,select:focus{outline:none;border-color:var(--focus) !important;background:var(--focusbg) !important}
+*{box-sizing:border-box}
+input.bare,input.bare:focus{border:0 !important;background:none !important;box-shadow:none !important}
+select option{background:var(--opt);color:var(--ink)}
+.rtrk{stroke:var(--divider)}.rarc{stroke:var(--pos)}
+.aur{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:linear-gradient(160deg,var(--ag1) 0%,var(--ag2) 45%,var(--ag3) 100%)}
+.aur i{position:absolute;border-radius:50%;filter:blur(64px)}
+.aur .a1{width:380px;height:380px;left:-120px;top:-60px;background:radial-gradient(circle,var(--ah1),transparent 68%);opacity:var(--ao);animation:aDrift 16s ease-in-out infinite alternate,aHue 12s ease-in-out infinite alternate}
+.aur .a2{width:320px;height:320px;right:-130px;top:320px;background:radial-gradient(circle,var(--ah2),transparent 68%);opacity:calc(var(--ao) - .15);animation:aDrift 21s ease-in-out -6s infinite alternate-reverse,aHue 12s ease-in-out -4s infinite alternate}
+.aur .a3{width:340px;height:340px;left:-80px;bottom:-120px;background:radial-gradient(circle,var(--ah3),transparent 70%);opacity:calc(var(--ao) - .1);animation:aDrift 19s ease-in-out -3s infinite alternate,aHue 12s ease-in-out -8s infinite alternate}
+.aur::after{content:"";position:absolute;right:0;bottom:0;width:100%;height:55%;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='320' viewBox='0 0 400 320'><defs><linearGradient id='g' x1='0' y1='1' x2='1' y2='0'><stop offset='0' stop-color='%2339C2AE' stop-opacity='0'/><stop offset='1' stop-color='%2339C2AE' stop-opacity='.38'/></linearGradient></defs><path d='M0 270 C120 210 230 290 400 120 L400 320 L0 320Z' fill='url(%23g)'/><path d='M0 245 C140 195 245 258 400 92' fill='none' stroke='%2339C2AE' stroke-opacity='.4'/><path d='M0 282 C150 238 262 292 400 155' fill='none' stroke='%2339C2AE' stroke-opacity='.3'/><path d='M0 300 C160 262 280 300 400 200' fill='none' stroke='%2339C2AE' stroke-opacity='.25'/></svg>") no-repeat right bottom/cover;opacity:var(--wave);animation:aSway 12s ease-in-out infinite alternate}
+@keyframes aDrift{from{transform:translate(0,0) scale(1)}to{transform:translate(34px,-26px) scale(1.12)}}
+@keyframes aHue{from{filter:blur(64px) hue-rotate(0deg)}to{filter:blur(64px) hue-rotate(var(--ahue))}}
+@keyframes aSway{to{transform:translate(-14px,-10px) scale(1.04)}}
+@keyframes aFlow{to{background-position:200% 0}}
+.gtext{display:inline-block;background:linear-gradient(100deg,var(--gt1) 15%,var(--gt2) 50%,var(--gt3) 85%,var(--gt1) 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:aFlow 7s linear infinite}
+@media (prefers-reduced-motion:reduce){.aur i,.aur::after,.gtext{animation:none}}
+</style>
+</helmet>
+<div style="{{ outerStyle }}">
+<sc-if value="{{ showChrome }}" hint-placeholder-val="{{ true }}">
+
+  <div style="max-width:300px;display:flex;flex-direction:column;gap:14px">
+    <div style="display:flex;align-items:center;gap:10px;font:700 22px/1 'Familjen Grotesk',sans-serif;color:var(--ink)">
+      <svg viewBox="0 0 28 28" width="30" height="30"><rect x="5" y="3" width="18" height="22" rx="3.5" fill="#FFE14D"></rect><rect x="5" y="3" width="18" height="22" rx="3.5" fill="none" stroke="currentColor" stroke-width="2"></rect><path d="M10 10h8M10 14h8M10 18h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path><path d="M5 8H3M5 14H3M5 20H3" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+      Caderninho · Android
+    </div>
+    <p style="margin:0;font-size:15px;line-height:1.5;color:var(--mut);text-wrap:pretty">Versão 2 (vendas, parcelas livres, histórico, agenda e backup), adaptada aos padrões Android: barra superior, navegação inferior com indicador, botão flutuante, painéis inferiores e snackbar com "Desfazer".</p>
+    <div style="display:flex;flex-direction:column;gap:8px;font-size:14px;color:var(--mut);line-height:1.45">
+      <div style="display:flex;gap:8px"><span style="width:8px;height:8px;border-radius:50%;background:var(--warn);margin-top:6px;flex:none;box-shadow:0 0 0 1.5px var(--ink)"></span><span>Visual Aurora: fundo escuro com luz que muda de cor, vidro e degradê verde-água → azul.</span></div>
+      <div style="display:flex;gap:8px"><span style="width:8px;height:8px;border-radius:50%;background:var(--pos);margin-top:6px;flex:none"></span><span>Venda com entrada e parcelas livres, data do pagamento e histórico.</span></div>
+      <div style="display:flex;gap:8px"><span style="width:8px;height:8px;border-radius:50%;background:var(--neg);margin-top:6px;flex:none"></span><span>Cliente puxado da agenda do celular (Chrome Android) e backup.</span></div>
+    </div>
+  </div></sc-if>
+
+  <div style="{{ frameStyle }}">
+    <div class="aur"><i class="a1"></i><i class="a2"></i><i class="a3"></i></div>
+
+    <sc-if value="{{ showChrome }}" hint-placeholder-val="{{ true }}">
+    <div style="height:34px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 24px;font-size:14px;font-weight:700;color:var(--ink);position:relative">
+      <span>{{ clock }}</span>
+      <span style="position:absolute;left:50%;top:9px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#111318"></span>
+      <span style="display:flex;align-items:center;gap:6px;font-size:12px"><span>5G</span><span style="width:22px;height:11px;border-radius:3px;border:1.5px solid var(--ink);padding:1px;display:flex"><span style="width:70%;background:var(--ink);border-radius:1px"></span></span></span>
+    </div>
+    </sc-if>
+
+    <div style="flex:1;overflow-y:auto;overflow-x:hidden;position:relative" ref="{{ scrollRef }}">
+      <div style="position:sticky;top:0;z-index:5;background:var(--hdr);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;padding:6px 16px 6px 20px">
+        <sc-if value="{{ isHoje }}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex;align-items:center;gap:8px;font:700 21px/1 'Familjen Grotesk',sans-serif;color:var(--ink);letter-spacing:-.01em">
+            <svg viewBox="0 0 28 28" width="26" height="26"><rect x="5" y="3" width="18" height="22" rx="3.5" fill="#FFE14D"></rect><rect x="5" y="3" width="18" height="22" rx="3.5" fill="none" stroke="currentColor" stroke-width="2"></rect><path d="M10 10h8M10 14h8M10 18h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path><path d="M5 8H3M5 14H3M5 20H3" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>Caderninho
+          </div>
+          <span style="font-size:14px;color:var(--mut)">{{ dateLabel }}</span>
+        </sc-if>
+        <sc-if value="{{ notHoje }}" hint-placeholder-val="{{ false }}">
+          <h1 style="margin:0;font:700 26px/1.1 'Familjen Grotesk',sans-serif;color:var(--ink);letter-spacing:-.02em">{{ title }}</h1>
+        </sc-if>
+        <button onClick="{{ toggleTheme }}" aria-label="Trocar entre tema claro e escuro" style="width:44px;height:44px;flex:none;border-radius:50%;border:0;background:var(--chipblue);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;cursor:pointer">
+          <sc-if value="{{ themeIsDark }}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg></sc-if>
+          <sc-if value="{{ themeIsLight }}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"></path></svg></sc-if>
+        </button>
+      </div>
+
+      <div style="padding:4px 16px 120px">
+
+        <sc-if value="{{ isHoje }}" hint-placeholder-val="{{ true }}">
+          <section style="padding:20px 20px 18px;background:var(--card);border-radius:24px;box-shadow:0 1px 2px var(--edge),0 10px 28px -14px var(--shd)">
+            <p style="margin:0;color:var(--mut);font-size:16px">{{ greeting }}</p>
+            <p style="margin:12px 0 2px;font-weight:700;color:var(--mut)">Para receber</p>
+            <p style="margin:0 0 14px;font:700 50px/1.05 'Familjen Grotesk',sans-serif;color:var(--ink);letter-spacing:-.035em;font-variant-numeric:tabular-nums"><span class="gtext">{{ total }}</span></p>
+            <div style="display:flex;flex-wrap:wrap;gap:8px">
+              <sc-if value="{{ hasLate }}" hint-placeholder-val="{{ true }}">
+                <button onClick="{{ goLate }}" style="display:inline-flex;align-items:center;min-height:34px;padding:6px 13px;border-radius:999px;line-height:1.25;background:var(--chipneg);color:var(--neg);font-size:15px;font-weight:700;border:0;cursor:pointer">{{ lateLabel }}</button>
+              </sc-if>
+              <sc-if value="{{ noLate }}" hint-placeholder-val="{{ false }}">
+                <span style="display:inline-flex;align-items:center;min-height:34px;padding:6px 13px;border-radius:999px;line-height:1.25;background:var(--chippos);color:var(--pos);font-size:15px;font-weight:700">Nada em atraso</span>
+              </sc-if>
+              <sc-if value="{{ hasWeek }}" hint-placeholder-val="{{ true }}">
+                <span style="display:inline-flex;align-items:center;min-height:34px;padding:6px 13px;border-radius:999px;line-height:1.25;background:var(--chipblue);color:var(--ink);font-size:15px;font-weight:700">{{ weekLabel }}</span>
+              </sc-if>
+            </div>
+            <sc-if value="{{ hasMonth }}" hint-placeholder-val="{{ true }}">
+              <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--divider)">
+                <div style="height:10px;border-radius:999px;background:var(--divider);overflow:hidden"><div style="height:100%;background:var(--bar);border-radius:999px;width:{{ monthPct }};transition:width .5s"></div></div>
+                <p style="margin:8px 0 0;font-size:15px;color:var(--mut)">{{ monthName }}: <strong style="color:var(--ink)">{{ monthGot }}</strong> recebidos de {{ monthAll }}</p>
+              </div>
+            </sc-if>
+          </section>
+
+          <sc-if value="{{ showBackup }}" hint-placeholder-val="{{ false }}">
+            <section style="margin-top:16px;padding:14px 16px;display:flex;align-items:center;gap:12px;background:var(--chipwarn);border-radius:20px">
+              <span style="flex:1;font-size:15px;color:var(--warn);line-height:1.35">{{ backupMsg }}</span>
+              <button onClick="{{ doBackup }}" style="flex:none;min-height:42px;padding:0 14px;border-radius:12px;border:0;background:var(--grad);color:var(--onacc);font-weight:700;cursor:pointer">Fazer backup</button>
+            </section>
+          </sc-if>
+
+          <sc-if value="{{ showSetup }}" hint-placeholder-val="{{ false }}">
+            <section style="margin-top:16px;padding:18px;background:var(--card);border-radius:20px;box-shadow:0 1px 2px var(--edge),0 10px 28px -14px var(--shd)">
+              <h2 style="margin:0;font:700 19px/1.2 'Familjen Grotesk',sans-serif;color:var(--ink)">Primeiros passos</h2>
+              <div style="display:grid;gap:1px;background:var(--divider);margin-top:10px">
+                <sc-for list="{{ steps }}" as="st" hint-placeholder-count="3">
+                  <div style="display:flex;align-items:center;gap:12px;padding:11px 0;background:var(--card)">
+                    <span style="width:32px;height:32px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:none;font-weight:700;background:{{ st.nBg }};color:{{ st.nFg }}">{{ st.n }}</span>
+                    <span style="flex:1;min-width:0;display:grid"><strong style="text-decoration:{{ st.deco }};color:{{ st.tColor }}">{{ st.t }}</strong><span style="font-size:14px;color:var(--mut)">{{ st.d }}</span></span>
+                    <sc-if value="{{ st.todo }}" hint-placeholder-val="{{ true }}"><button onClick="{{ st.go }}" style="min-height:38px;padding:0 14px;font-size:15px;border-radius:12px;border:0;background:var(--chipblue);color:var(--ink);font-weight:700;cursor:pointer">{{ st.b }}</button></sc-if>
+                  </div>
+                </sc-for>
+              </div>
+              <button onClick="{{ loadDemo }}" style="margin-top:8px;background:none;border:0;padding:6px 0;color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer">Prefiro ver com dados de exemplo</button>
+            </section>
+          </sc-if>
+
+          <sc-if value="{{ hasCharges }}" hint-placeholder-val="{{ true }}">
+            <div style="display:flex;align-items:center;gap:8px;margin:26px 0 12px">
+              <h2 style="margin:0;font:700 19px/1.2 'Familjen Grotesk',sans-serif;color:var(--ink)">Cobrar hoje</h2>
+              <sc-if value="{{ hasCobrar }}" hint-placeholder-val="{{ true }}"><span style="min-width:26px;height:26px;padding:0 8px;border-radius:999px;background:var(--grad);color:var(--onacc);font-weight:700;font-size:14px;display:inline-flex;align-items:center;justify-content:center">{{ cobrarCount }}</span></sc-if>
+            </div>
+            <div style="display:grid;gap:12px">
+              <sc-for list="{{ cobrar }}" as="c" hint-placeholder-count="3">
+                <article style="background:var(--card);border-radius:20px;box-shadow:0 1px 2px var(--edge),0 10px 28px -14px var(--shd);overflow:hidden;position:relative">
+                  <span style="position:absolute;left:0;top:16px;bottom:16px;width:4px;border-radius:0 4px 4px 0;background:{{ c.stripe }}"></span>
+                  <button onClick="{{ c.open }}" style="display:flex;align-items:center;gap:12px;width:100%;padding:16px 16px 12px 18px;background:none;border:0;text-align:left;cursor:pointer">
+                    <span style="width:42px;height:42px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:none;font:700 15px/1 'Familjen Grotesk',sans-serif;background:{{ c.avBg }};color:{{ c.avFg }}">{{ c.ini }}</span>
+                    <span style="flex:1;min-width:0;display:grid;gap:1px">
+                      <span style="font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ c.nome }}</span>
+                      <span style="font-size:14px;color:var(--mut)">{{ c.desc }}</span>
+                      <span style="justify-self:start;margin-top:6px;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:700;background:{{ c.chipBg }};color:{{ c.chipFg }}">{{ c.chip }}</span>
+                    </span>
+                    <span style="align-self:flex-start;padding-top:2px;font:700 20px/1.1 'Familjen Grotesk',sans-serif;font-variant-numeric:tabular-nums">{{ c.amt }}</span>
+                  </button>
+                  <div style="display:grid;grid-template-columns:1fr auto;gap:8px;padding:0 16px 16px 18px">
+                    <button onClick="{{ c.open }}" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:0 12px;border-radius:14px;border:0;background:var(--grad);color:var(--onacc);font-weight:700;font-size:15.5px;cursor:pointer">
+                      <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.700 6.700 0 0 1-3.300-2.900c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.500 2.500 0 0 0 1.700-1.200 2 2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"></path></svg>Cobrar no WhatsApp</button>
+                    <button onClick="{{ c.paid }}" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:0 14px;border-radius:14px;border:0;background:var(--chippos);color:var(--pos);font-weight:700;font-size:15.5px;cursor:pointer">
+                      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Recebi</button>
+                  </div>
+                </article>
+              </sc-for>
+              <sc-if value="{{ noCobrar }}" hint-placeholder-val="{{ false }}">
+                <div style="padding:26px 20px;text-align:center;background:var(--card);border-radius:20px;box-shadow:0 1px 2px var(--edge),0 10px 28px -14px var(--shd)">
+                  <div style="width:52px;height:52px;border-radius:50%;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;background:var(--chippos);color:var(--pos)"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></div>
+                  <p style="margin:0;color:var(--mut);font-size:15px"><strong style="display:block;color:var(--ink);font-size:17px;margin-bottom:4px">Tudo em dia por hoje</strong>As cobranças aparecem aqui 2 dias antes do vencimento, no dia e quando atrasam.</p>
+                </div>
+              </sc-if>
+            </div>
+
+            <div style="margin-top:26px">
+              <label style="display:block;font-weight:700;color:var(--ink);margin-bottom:8px">Recebeu um Pix? Ache quem pagou pelo valor</label>
+              <div style="display:flex;align-items:center;gap:10px;padding:0 14px;background:var(--card);border-radius:16px;box-shadow:0 1px 2px var(--edge),0 10px 28px -14px var(--shd)">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" style="stroke:var(--mut)" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4 4"></path></svg>
+                <input value="{{ busca }}" onChange="{{ setBusca }}" inputmode="decimal" placeholder="Ex.: 250,03" class="bare" style="border:0 !important;background:none !important;min-height:52px;padding:0;flex:1;font-size:18px;font-variant-numeric:tabular-nums;width:100%">
+              </div>
+              <div style="margin-top:10px;display:grid;gap:8px">
+                <sc-if value="{{ buscaNada }}" hint-placeholder-val="{{ false }}"><p style="margin:0;font-size:14px;color:var(--mut)">{{ buscaMsg }}</p></sc-if>
+                <sc-for list="{{ buscaRes }}" as="c" hint-placeholder-count="0">
+                  <div style="display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--card);border-radius:16px;box-shadow:0 1px 2px var(--edge)">
+                    <span style="width:42px;height:42px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:none;font:700 15px/1 'Familjen Grotesk',sans-serif;background:{{ c.avBg }};color:{{ c.avFg }}">{{ c.ini }}</span>
+                    <span style="flex:1;min-width:0;display:grid"><span style="font-weight:700">{{ c.nome }}</span><span style="font-size:14px;color:var(--mut)">{{ c.amt }} · {{ c.desc }}</span></span>
+                    <button onClick="{{ c.paid }}" style="min-height:40px;padding:0 14px;border-radius:12px;border:0;background:var(--chippos);color:var(--pos);font-weight:700;cursor:pointer">Recebi</button>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+
+            <sc-if value="{{ hasProx }}" hint-placeholder-val="{{ true }}">
+              <h2 style="margin:28px 0 12px;font:700 19px/1.2 'Familjen Grotesk',sans-serif;color:var(--ink)">Próximos 7 dias</h2>
+              <div style="display:grid;gap:1px;background:var(--divider);border-radius:20px;overflow:hidden;box-shadow:0 1px 2px var(--edge),0 10px 28px -14px var(--shd)">
+                <sc-for list="{{ prox }}" as="c" hint-placeholder-count="2">
+                  <button onClick="{{ c.open }}" style="display:flex;align-items:center;gap:12px;width:100%;padding:13px 16px;background:var(--card);border:0;text-align:left;cursor:pointer">
+                    <span style="width:42px;height:42px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:none;font:700 15px/1 'Familjen Grotesk',sans-serif;background:{{ c.avBg }};color:{{ c.avFg }}">{{ c.ini }}</span>
+                    <span style="flex:1;min-width:0;display:grid;gap:1px"><span style="font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ c.nome }}</span><span style="font-size:14px;color:var(--mut)">{{ c.sub }}</span><span style="justify-self:start;margin-top:6px;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:700;background:{{ c.chipBg }};color:{{ c.chipFg }}">{{ c.chip }}</span></span>
+                    <span style="align-self:flex-start;padding-top:2px;font:700 17px/1.1 'Familjen Grotesk',sans-serif;font-variant-numeric:tabular-nums">{{ c.amt }}</span>
+                  </button>
+                </sc-for>
+              </div>
+            </sc-if>
+          </sc-if>
+        </sc-if>
+
+        <sc-if value="{{ isCob }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;gap:8px;overflow-x:auto;padding:4px 0 2px;margin:0 -16px;padding-left:16px;padding-right:16px">
+            <sc-for list="{{ filters }}" as="f" hint-placeholder-count="4">
+              <button onClick="{{ f.pick }}" style="flex:none;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border-radius:10px;font-weight:700;font-size:15px;cursor:pointer;background:{{ f.bg }};color:{{ f.fg }};border:1.5px solid {{ f.bd }}">{{ f.label }}<span style="font-size:13px;opacity:.75">{{ f.n }}</span></button>
+            </sc-for>
+          </div>
+          <p style="margin:14px 2px 10px;font-size:15px;color:var(--mut)">{{ filterSum }}</p>
+          <sc-if value="{{ isRec }}" hint-placeholder-val="{{ false }}">
+          <div style="display:grid;gap:1px;background:var(--divider);border-radius:20px;overflow:hidden;box-shadow:0 1px 2px var(--edge),0 10px 28px -14px var(--shd)">
+            <sc-for list="{{ recList }}" as="r" hint-placeholder-count="3">
+              <button onClick="{{ r.open }}" style="display:flex;align-items:center;gap:12px;width:100%;padding:13px 16px;background:var(--card);border:0;text-align:left;cursor:pointer">
+                <span style="width:42px;height:42px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:none;font:700 15px/1 'Familjen Grotesk',sans-serif;background:{{ r.avBg }};color:{{ r.avFg }}">{{ r.ini }}</span>
+                <span style="flex:1;min-width:0;display:grid;gap:1px"><span style="font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ r.nome }}</span><span style="font-size:14px;color:var(--mut)">{{ r.sub }}</span></span>
+                <span style="font:700 17px/1.1 'Familjen Grotesk',sans-serif;font-variant-numeric:tabular-nums;color:var(--pos)">{{ r.amt }}</span>
+              </button>
+            </sc-for>
+          </div>
+          </sc-if>
+          <div style="display:grid;gap:1px;background:var(--divider);border-radius:20px;overflow:hidden;box-shadow:0 1px 2px var(--edge),0 10px 28px -14px var(--shd)">
+            <sc-for list="{{ cobList }}" as="c" hint-placeholder-count="5">
+              <button onClick="{{ c.open }}" style="display:flex;align-items:center;gap:12px;width:100%;padding:13px 16px;background:var(--card);border:0;text-align:left;cursor:pointer">
+                <span style="width:42px;height:42px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:none;font:700 15px/1 'Familjen Grotesk',sans-serif;background:{{ c.avBg }};color:{{ c.avFg }}">{{ c.ini }}</span>
+                <span style="flex:1;min-width:0;display:grid;gap:1px"><span style="font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ c.nome }}</span><span style="font-size:14px;color:var(--mut)">{{ c.sub }}</span><span style="justify-self:start;margin-top:6px;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:700;background:{{ c.chipBg }};color:{{ c.chipFg }}">{{ c.chip }}</span></span>
+                <span style="align-self:flex-start;padding-top:2px;font:700 17px/1.1 'Familjen Grotesk',sans-serif;font-variant-numeric:tabular-nums">{{ c.amt }}</span>
+              </button>
+            </sc-for>
+          </div>
+          <sc-if value="{{ cobEmpty }}" hint-placeholder-val="{{ false }}">
+            <p style="margin:0;padding:28px 20px;text-align:center;background:var(--card);border-radius:20px;color:var(--mut)">Nada por aqui.</p>
+          </sc-if>
+        </sc-if>
+
+        <sc-if value="{{ isCli }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;align-items:center;gap:10px;padding:0 16px;background:var(--chipblue);border-radius:999px;margin-bottom:14px">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" style="stroke:var(--mut)" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4 4"></path></svg>
+            <input value="{{ cliQ }}" onChange="{{ setCliQ }}" placeholder="Buscar cliente" class="bare" style="border:0 !important;background:none !important;min-height:50px;padding:0;flex:1;font-size:17px;width:100%">
+          </div>
+          <div style="display:grid;gap:1px;background:var(--divider);border-radius:20px;overflow:hidden;box-shadow:0 1px 2px var(--edge),0 10px 28px -14px var(--shd)">
+            <sc-for list="{{ cliList }}" as="k" hint-placeholder-count="5">
+              <button onClick="{{ k.open }}" style="display:flex;align-items:center;gap:12px;width:100%;padding:13px 16px;background:var(--card);border:0;text-align:left;cursor:pointer">
+                <span style="width:42px;height:42px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:none;font:700 15px/1 'Familjen Grotesk',sans-serif;background:{{ k.avBg }};color:{{ k.avFg }}">{{ k.ini }}</span>
+                <span style="flex:1;min-width:0;display:grid;gap:1px"><span style="font-weight:700">{{ k.nome }}</span><span style="font-size:14px;color:var(--mut)">{{ k.sub }}</span></span>
+                <span style="display:grid;justify-items:end;gap:2px"><span style="font:700 17px/1.1 'Familjen Grotesk',sans-serif;font-variant-numeric:tabular-nums;color:{{ k.amtColor }}">{{ k.amt }}</span><span style="font-size:13px;color:var(--mut)">{{ k.state }}</span></span>
+              </button>
+            </sc-for>
+          </div>
+          <sc-if value="{{ cliEmpty }}" hint-placeholder-val="{{ false }}">
+            <p style="margin:0;padding:28px 20px;text-align:center;background:var(--card);border-radius:20px;color:var(--mut)">Nenhum cliente encontrado.</p>
+          </sc-if>
+        </sc-if>
+
+        <sc-if value="{{ isMes }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin:6px 0 14px">
+            <button onClick="{{ prevMonth }}" aria-label="Mês anterior" style="width:44px;height:44px;border-radius:50%;border:0;background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.3);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;cursor:pointer"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"></path></svg></button>
+            <h2 style="margin:0;font:700 22px/1.2 'Familjen Grotesk',sans-serif;color:var(--ink)">{{ mes.label }}</h2>
+            <button onClick="{{ nextMonth }}" aria-label="Próximo mês" style="width:44px;height:44px;border-radius:50%;border:0;background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.3);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;cursor:pointer"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 5l7 7-7 7"></path></svg></button>
+          </div>
+          <div style="display:flex;align-items:center;gap:18px;padding:18px;background:var(--card);border-radius:20px;box-shadow:0 1px 2px var(--edge),0 10px 28px -14px var(--shd)">
+            <svg viewBox="0 0 96 96" width="96" height="96" style="flex:none"><circle cx="48" cy="48" r="40" fill="none" class="rtrk" stroke-width="8"></circle><circle cx="48" cy="48" r="40" fill="none" class="rarc" stroke-width="8" stroke-linecap="round" stroke-dasharray="{{ mes.dash }}" transform="rotate(-90 48 48)"></circle><text x="48" y="54" text-anchor="middle" style="font:700 17px 'Familjen Grotesk',sans-serif;fill:var(--ink)">{{ mes.pct }}</text></svg>
+            <div style="flex:1;min-width:0;display:grid;gap:7px">
+              <div style="display:flex;justify-content:space-between;gap:8px"><span style="color:var(--mut);font-size:15px">Recebido</span><strong style="font:700 16px 'Familjen Grotesk',sans-serif;color:var(--pos)">{{ mes.got }}</strong></div>
+              <div style="display:flex;justify-content:space-between;gap:8px"><span style="color:var(--mut);font-size:15px">A receber</span><strong style="font:700 16px 'Familjen Grotesk',sans-serif">{{ mes.open }}</strong></div>
+              <div style="display:flex;justify-content:space-between;gap:8px"><span style="color:var(--mut);font-size:15px">Atrasado</span><strong style="font:700 16px 'Familjen Grotesk',sans-serif;color:var(--neg)">{{ mes.late }}</strong></div>
+            </div>
+          </div>
+          <h2 style="margin:26px 0 12px;font:700 19px/1.2 'Familjen Grotesk',sans-serif;color:var(--ink)">Cobranças do mês</h2>
+          <div style="display:grid;gap:1px;background:var(--divider);border-radius:20px;overflow:hidden;box-shadow:0 1px 2px var(--edge),0 10px 28px -14px var(--shd)">
+            <sc-for list="{{ mes.list }}" as="c" hint-placeholder-count="4">
+              <button onClick="{{ c.open }}" style="display:flex;align-items:center;gap:12px;width:100%;padding:13px 16px;background:var(--card);border:0;text-align:left;cursor:pointer">
+                <span style="width:42px;height:42px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:none;font:700 15px/1 'Familjen Grotesk',sans-serif;background:{{ c.avBg }};color:{{ c.avFg }}">{{ c.ini }}</span>
+                <span style="flex:1;min-width:0;display:grid;gap:1px"><span style="font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ c.nome }}</span><span style="font-size:14px;color:var(--mut)">{{ c.sub }}</span><span style="justify-self:start;margin-top:6px;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:700;background:{{ c.chipBg }};color:{{ c.chipFg }}">{{ c.chip }}</span></span>
+                <span style="align-self:flex-start;padding-top:2px;font:700 17px/1.1 'Familjen Grotesk',sans-serif;font-variant-numeric:tabular-nums">{{ c.amt }}</span>
+              </button>
+            </sc-for>
+          </div>
+          <sc-if value="{{ mes.empty }}" hint-placeholder-val="{{ false }}">
+            <p style="margin:0;padding:28px 20px;text-align:center;background:var(--card);border-radius:20px;color:var(--mut)">Nenhuma cobrança neste mês.</p>
+          </sc-if>
+        </sc-if>
+
+        <sc-if value="{{ isAju }}" hint-placeholder-val="{{ false }}">
+          <div style="display:grid;gap:22px">
+            <div style="display:grid;gap:10px">
+              <h2 style="margin:0;font:700 19px/1.2 'Familjen Grotesk',sans-serif;color:var(--ink)">Seus dados</h2>
+              <div style="display:grid;gap:14px;padding:18px;background:var(--card);border-radius:20px;box-shadow:0 1px 2px var(--edge),0 10px 28px -14px var(--shd)">
+                <label style="display:grid;gap:6px;font-weight:700;font-size:15px">Seu nome ou do negócio<input value="{{ set.nome }}" onChange="{{ setNome }}" style="width:100%;min-height:50px;padding:11px 14px;border-radius:14px;border:1.5px solid var(--divider);background:var(--inset);font-weight:400;font-size:17px"></label>
+                <label style="display:grid;gap:6px;font-weight:700;font-size:15px">Cidade<input value="{{ set.cidade }}" onChange="{{ setCidade }}" style="width:100%;min-height:50px;padding:11px 14px;border-radius:14px;border:1.5px solid var(--divider);background:var(--inset);font-weight:400;font-size:17px"></label>
+              </div>
+            </div>
+            <div style="display:grid;gap:10px">
+              <h2 style="margin:0;font:700 19px/1.2 'Familjen Grotesk',sans-serif;color:var(--ink)">Chave Pix</h2>
+              <div style="display:grid;gap:14px;padding:18px;background:var(--card);border-radius:20px;box-shadow:0 1px 2px var(--edge),0 10px 28px -14px var(--shd)">
+                <label style="display:grid;gap:6px;font-weight:700;font-size:15px">Tipo
+                  <select value="{{ set.pixTipo }}" onChange="{{ setPixTipo }}" style="width:100%;min-height:50px;padding:11px 14px;border-radius:14px;border:1.5px solid var(--divider);background:var(--inset);font-weight:400;font-size:17px"><option value="cpf">CPF ou CNPJ</option><option value="celular">Celular</option><option value="email">E-mail</option><option value="aleatoria">Chave aleatória</option></select>
+                </label>
+                <label style="display:grid;gap:6px;font-weight:700;font-size:15px">Chave<input value="{{ set.pixChave }}" onChange="{{ setPixChave }}" placeholder="Digite sua chave" style="width:100%;min-height:50px;padding:11px 14px;border-radius:14px;border:1.5px solid var(--divider);background:var(--inset);font-weight:400;font-size:17px"></label>
+                <button onClick="{{ toggleCent }}" style="display:flex;align-items:center;gap:14px;background:none;border:0;padding:0;text-align:left;cursor:pointer">
+                  <span style="flex:1;display:grid;gap:2px"><strong style="font-size:16px">Centavos de identificação</strong><span style="font-size:14px;color:var(--mut)">Cada cobrança ganha centavos únicos (ex.: R$ 250,03) para achar quem pagou pelo extrato.</span></span>
+                  <span style="width:52px;height:32px;border-radius:999px;position:relative;flex:none;transition:background .2s;background:{{ cent.track }}"><span style="position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s;transform:{{ cent.knob }}"></span></span>
+                </button>
+              </div>
+            </div>
+            <div style="display:grid;gap:10px">
+              <h2 style="margin:0;font:700 19px/1.2 'Familjen Grotesk',sans-serif;color:var(--ink)">Aparência</h2>
+              <div style="display:grid;gap:12px;padding:18px;background:var(--card);border-radius:20px;box-shadow:0 1px 2px var(--edge),0 10px 28px -14px var(--shd)">
+                <div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{ temas }}" as="tm" hint-placeholder-count="3"><button onClick="{{ tm.pick }}" style="min-height:44px;padding:0 18px;border-radius:12px;border:0;font-weight:700;font-size:15px;cursor:pointer;background:{{ tm.bg }};color:{{ tm.fg }}">{{ tm.label }}</button></sc-for></div>
+                <p style="margin:0;font-size:14px;color:var(--mut)">Escuro, com luz colorida, ou claro, em tons de água-marinha. Automático segue o tema do celular.</p>
+              </div>
+            </div>
+            <div style="display:grid;gap:10px">
+              <h2 style="margin:0;font:700 19px/1.2 'Familjen Grotesk',sans-serif;color:var(--ink)">Backup</h2>
+              <p style="margin:-4px 0 0;color:var(--mut);font-size:15px">Seus dados ficam só neste aparelho. Guarde uma cópia de vez em quando. {{ lastBackupTxt }}</p>
+              <div style="display:grid;gap:10px;padding:18px;background:var(--card);border-radius:20px;box-shadow:0 1px 2px var(--edge),0 10px 28px -14px var(--shd)">
+                <button onClick="{{ doBackup }}" style="min-height:50px;border-radius:14px;border:0;background:var(--grad);color:var(--onacc);font-weight:700;font-size:16px;cursor:pointer">Enviar ou baixar backup</button>
+                <button onClick="{{ doCopy }}" style="min-height:50px;border-radius:14px;border:0;background:var(--chipblue);color:var(--ink);font-weight:700;font-size:16px;cursor:pointer">Copiar backup</button>
+                <label style="display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:14px;background:var(--chipblue);color:var(--ink);font-weight:700;font-size:16px;cursor:pointer"><input type="file" accept="application/json,.json" onChange="{{ onFile }}" style="display:none">Restaurar de um arquivo</label>
+              </div>
+            </div>
+            <div style="display:grid;gap:10px">
+              <h2 style="margin:0;font:700 19px/1.2 'Familjen Grotesk',sans-serif;color:var(--ink)">Régua de cobrança</h2>
+              <p style="margin:-4px 0 0;color:var(--mut);font-size:15px">Quando cada cobrança aparece em "Cobrar hoje".</p>
+              <div style="display:grid;gap:1px;background:var(--divider);border-radius:20px;overflow:hidden;box-shadow:0 1px 2px var(--edge),0 10px 28px -14px var(--shd)">
+                <sc-for list="{{ regua }}" as="r" hint-placeholder-count="4">
+                  <div style="display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--card)">
+                    <span style="padding:3px 10px;border-radius:999px;font-size:13px;font-weight:700;flex:none;background:{{ r.bg }};color:{{ r.fg }}">{{ r.quando }}</span>
+                    <span style="font-size:15px">{{ r.nome }}</span>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:10px">
+              <button onClick="{{ loadDemo }}" style="min-height:48px;padding:0 18px;border-radius:14px;border:0;background:var(--chipblue);color:var(--ink);font-weight:700;cursor:pointer">Carregar exemplo</button>
+              <button onClick="{{ wipe }}" style="min-height:48px;padding:0 18px;border-radius:14px;border:0;background:var(--chipneg);color:var(--neg);font-weight:700;cursor:pointer">Apagar tudo</button>
+            </div>
+            <p style="margin:0;font-size:13px;color:var(--mut)">Os dados ficam salvos só neste aparelho, neste navegador.</p>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+
+    <sc-if value="{{ showFab }}" hint-placeholder-val="{{ true }}">
+      <button onClick="{{ fabGo }}" style="position:absolute;right:16px;bottom:112px;z-index:6;display:inline-flex;align-items:center;gap:8px;min-height:56px;padding:0 20px 0 16px;border-radius:16px;border:0;background:var(--grad);color:var(--onacc);font-weight:700;font-size:16px;box-shadow:0 8px 20px -8px rgba(0,0,0,.35);cursor:pointer">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>{{ fabLabel }}
+      </button>
+    </sc-if>
+
+    <nav style="flex:none;background:var(--card);box-shadow:0 -1px 0 var(--divider);display:grid;grid-template-columns:repeat(5,1fr);padding:0 4px;position:relative;z-index:7">
+      <button onClick="{{ nav.hoje.go }}" style="display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 0 8px;background:none;border:0;font-size:12px;cursor:pointer;color:{{ nav.hoje.fg }};font-weight:{{ nav.hoje.fw }}"><span style="display:flex;align-items:center;justify-content:center;width:60px;height:32px;border-radius:999px;transition:background .2s;background:{{ nav.hoje.bg }}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span>Hoje</button>
+      <button onClick="{{ nav.cobrancas.go }}" style="display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 0 8px;background:none;border:0;font-size:12px;cursor:pointer;color:{{ nav.cobrancas.fg }};font-weight:{{ nav.cobrancas.fw }}"><span style="display:flex;align-items:center;justify-content:center;width:60px;height:32px;border-radius:999px;transition:background .2s;background:{{ nav.cobrancas.bg }}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h11l3 3v15H5z"></path><path d="M9 9h6M9 13h6M9 17h4"></path></svg></span>Cobranças</button>
+      <button onClick="{{ nav.clientes.go }}" style="display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 0 8px;background:none;border:0;font-size:12px;cursor:pointer;color:{{ nav.clientes.fg }};font-weight:{{ nav.clientes.fw }}"><span style="display:flex;align-items:center;justify-content:center;width:60px;height:32px;border-radius:999px;transition:background .2s;background:{{ nav.clientes.bg }}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"></path><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.6.8 2.6 2.5 3 5.2"></path></svg></span>Clientes</button>
+      <button onClick="{{ nav.meses.go }}" style="display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 0 8px;background:none;border:0;font-size:12px;cursor:pointer;color:{{ nav.meses.fg }};font-weight:{{ nav.meses.fw }}"><span style="display:flex;align-items:center;justify-content:center;width:60px;height:32px;border-radius:999px;transition:background .2s;background:{{ nav.meses.bg }}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2"></rect><path d="M3.5 10h17M8 3v4M16 3v4M8 14.5l2 2 4-4"></path></svg></span>Meses</button>
+      <button onClick="{{ nav.ajustes.go }}" style="display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 0 8px;background:none;border:0;font-size:12px;cursor:pointer;color:{{ nav.ajustes.fg }};font-weight:{{ nav.ajustes.fw }}"><span style="display:flex;align-items:center;justify-content:center;width:60px;height:32px;border-radius:999px;transition:background .2s;background:{{ nav.ajustes.bg }}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"></path><circle cx="16" cy="7" r="2"></circle><circle cx="10" cy="17" r="2"></circle></svg></span>Ajustes</button>
+    </nav>
+    <sc-if value="{{ showChrome }}" hint-placeholder-val="{{ true }}"><div style="height:22px;flex:none;background:transparent;display:flex;align-items:center;justify-content:center;position:relative;z-index:7"><span style="width:108px;height:4px;border-radius:999px;background:var(--ink)"></span></div></sc-if>
+
+    <sc-if value="{{ snack.on }}" hint-placeholder-val="{{ false }}">
+      <div style="position:absolute;left:12px;right:12px;bottom:118px;z-index:30;display:flex;align-items:center;gap:12px;background:var(--snackbg);color:var(--snackink);padding:6px 8px 6px 16px;min-height:52px;border-radius:12px;box-shadow:0 8px 24px -6px rgba(0,0,0,.4)">
+        <span style="flex:1;font-size:15px">{{ snack.msg }}</span>
+        <sc-if value="{{ snack.canUndo }}" hint-placeholder-val="{{ false }}"><button onClick="{{ snack.undo }}" style="background:none;border:0;color:var(--snackact);font-weight:700;padding:10px 10px;cursor:pointer">Desfazer</button></sc-if>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ sheetOn }}" hint-placeholder-val="{{ false }}">
+      <div style="position:absolute;inset:0;z-index:20;display:flex;align-items:flex-end">
+        <div onClick="{{ closeSheet }}" style="position:absolute;inset:0;background:rgba(0,0,0,.62)"></div>
+        <div style="position:relative;width:100%;max-height:90%;overflow:auto;background:var(--sheet);backdrop-filter:blur(24px) saturate(1.4);border-top:1px solid var(--sheetline);border-radius:28px 28px 0 0;padding:10px 20px 28px">
+          <div style="width:40px;height:5px;border-radius:999px;background:var(--divider);margin:0 auto 14px"></div>
+
+          <sc-if value="{{ sh.isCharge }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;align-items:center;gap:14px">
+              <span style="width:56px;height:56px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:none;font:700 19px/1 'Familjen Grotesk',sans-serif;background:{{ sh.c.avBg }};color:{{ sh.c.avFg }}">{{ sh.c.ini }}</span>
+              <div style="flex:1;min-width:0"><h3 style="margin:0;font:700 22px/1.2 'Familjen Grotesk',sans-serif;color:var(--ink)">{{ sh.c.nome }}</h3><p style="margin:2px 0 0;color:var(--mut);font-size:15px">{{ sh.c.fone }}</p></div>
+              <button onClick="{{ closeSheet }}" aria-label="Fechar" style="width:40px;height:40px;border-radius:50%;border:0;background:var(--inset);color:var(--mut);font-size:24px;line-height:1;cursor:pointer">×</button>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0 4px">
+              <span style="font:700 38px/1 'Familjen Grotesk',sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums">{{ sh.c.amt }}</span>
+              <span style="padding:3px 10px;border-radius:999px;font-size:13px;font-weight:700;background:{{ sh.c.chipBg }};color:{{ sh.c.chipFg }}">{{ sh.c.chip }}</span>
+            </div>
+            <p style="margin:0 0 6px;color:var(--mut);font-size:15px">{{ sh.c.meta }}</p>
+            <sc-if value="{{ sh.c.hasResto }}" hint-placeholder-val="{{ false }}"><p style="margin:0 0 6px;color:var(--warn);font-size:15px;font-weight:700">{{ sh.c.restoTxt }}</p></sc-if>
+            <sc-if value="{{ sh.c.hasCompra }}" hint-placeholder-val="{{ false }}"><p style="margin:0 0 6px;color:var(--mut);font-size:14px">{{ sh.c.compraTxt }}</p></sc-if>
+            <div style="height:10px"></div>
+            <sc-if value="{{ sh.c.isOpen }}" hint-placeholder-val="{{ true }}">
+              <p style="margin:0 0 8px;font-size:14px;font-weight:700;color:var(--mut)">{{ sh.c.etapaNome }}</p>
+              <div style="display:grid;gap:6px;padding:14px;border-radius:18px;background:#EFEAE2;margin-bottom:12px">
+                <p style="margin:0;justify-self:end;max-width:92%;padding:10px 12px;border-radius:14px 14px 4px 14px;background:var(--chippos);white-space:pre-wrap;font-size:15px;line-height:1.45">{{ sh.c.msg }}</p>
+                <p style="margin:0;justify-self:end;max-width:92%;padding:10px 12px;border-radius:14px 14px 4px 14px;background:var(--chippos);font:12.5px/1.45 ui-monospace,Consolas,monospace;word-break:break-all">{{ sh.c.pix }}</p>
+              </div>
+              <a href="{{ sh.c.waHref }}" target="_blank" rel="noopener" onClick="{{ sh.c.sent }}" style="display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;border-radius:16px;background:var(--grad);color:var(--onacc);font-weight:700;font-size:18px;text-decoration:none">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"></path></svg>Enviar no WhatsApp</a>
+            </sc-if>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 0">
+              <button onClick="{{ sh.c.copy }}" style="display:grid;justify-items:center;gap:6px;padding:12px 6px;border-radius:16px;border:0;background:var(--inset);color:var(--ink);font-size:13px;font-weight:700;cursor:pointer"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2.5"></rect><path d="M15.5 8.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2.5"></path></svg>Copiar Pix</button>
+              <sc-if value="{{ sh.c.hasToggle }}" hint-placeholder-val="{{ true }}"><button onClick="{{ sh.c.toggle }}" style="display:grid;justify-items:center;gap:6px;padding:12px 6px;border-radius:16px;border:0;background:var(--chippos);color:var(--pos);font-size:13px;font-weight:700;cursor:pointer"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>{{ sh.c.toggleLabel }}</button></sc-if>
+              <button onClick="{{ sh.c.del }}" style="display:grid;justify-items:center;gap:6px;padding:12px 6px;border-radius:16px;border:0;background:var(--chipneg);color:var(--neg);font-size:13px;font-weight:700;cursor:pointer"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13"></path></svg>Excluir</button>
+            </div>
+            <sc-if value="{{ sh.c.hasPays }}" hint-placeholder-val="{{ false }}">
+              <div style="margin-top:16px;padding:12px 14px;border-radius:16px;background:var(--chippos)">
+                <p style="margin:0 0 4px;font-weight:700;color:var(--pos)">Pagamentos recebidos</p>
+                <sc-for list="{{ sh.c.pays }}" as="p" hint-placeholder-count="1">
+                  <div style="display:flex;align-items:center;gap:10px;padding:6px 0;font-size:15px">
+                    <span style="flex:1;color:var(--pos)">{{ p.txt }}</span>
+                    <strong style="font-variant-numeric:tabular-nums;color:var(--pos)">{{ p.amt }}</strong>
+                    <button onClick="{{ p.del }}" aria-label="Remover pagamento" style="width:32px;height:32px;border-radius:50%;border:0;background:rgba(21,119,74,.12);color:var(--pos);font-size:18px;line-height:1;cursor:pointer">×</button>
+                  </div>
+                </sc-for>
+              </div>
+            </sc-if>
+            <sc-if value="{{ sh.c.hasHist }}" hint-placeholder-val="{{ false }}">
+              <div style="margin-top:12px;padding:12px 14px;border-radius:16px;background:var(--inset)">
+                <p style="margin:0 0 4px;font-weight:700;color:var(--ink)">Cobranças enviadas</p>
+                <sc-for list="{{ sh.c.hist }}" as="h" hint-placeholder-count="1"><p style="margin:0;padding:5px 0;font-size:15px;color:var(--mut)">{{ h }}</p></sc-for>
+              </div>
+            </sc-if>
+          </sc-if>
+
+          <sc-if value="{{ sh.isPay }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;align-items:center;gap:14px">
+              <span style="width:48px;height:48px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:none;font:700 17px/1 'Familjen Grotesk',sans-serif;background:{{ sh.p.avBg }};color:{{ sh.p.avFg }}">{{ sh.p.ini }}</span>
+              <div style="flex:1;min-width:0"><h3 style="margin:0;font:700 22px/1.2 'Familjen Grotesk',sans-serif;color:var(--ink)">Registrar recebimento</h3><p style="margin:2px 0 0;color:var(--mut);font-size:15px">{{ sh.p.nome }} · {{ sh.p.parcLabel }}</p></div>
+              <button onClick="{{ closeSheet }}" aria-label="Fechar" style="width:40px;height:40px;border-radius:50%;border:0;background:var(--inset);color:var(--mut);font-size:24px;line-height:1;cursor:pointer">×</button>
+            </div>
+            <p style="margin:14px 0 0;color:var(--mut);font-size:15px">Falta receber <strong style="color:var(--ink)">{{ sh.p.falta }}</strong> desta cobrança.</p>
+            <div style="display:grid;gap:14px;margin-top:14px">
+              <label style="display:grid;gap:6px;font-weight:700;font-size:15px">Valor recebido<span style="display:flex;align-items:center;border:1.5px solid var(--divider);border-radius:14px;background:var(--inset);padding-left:14px"><span style="font-weight:700;color:var(--mut)">R$</span><input value="{{ pf.valor }}" onChange="{{ setPfValor }}" inputmode="decimal" placeholder="0,00" class="bare" style="width:100%;min-height:47px;padding:0 10px;border:0 !important;background:none !important;font-weight:400;font-size:17px"></span></label>
+              <sc-if value="{{ sh.p.temAviso }}" hint-placeholder-val="{{ false }}"><p style="margin:-6px 0 0;font-size:14px;color:var(--warn)">{{ sh.p.aviso }}</p></sc-if>
+              <label style="display:grid;gap:6px;font-weight:700;font-size:15px">Data do pagamento<input type="date" value="{{ pf.data }}" onChange="{{ setPfData }}" style="width:100%;min-height:50px;padding:11px 14px;border-radius:14px;border:1.5px solid var(--divider);background:var(--inset);font-weight:400;font-size:17px;font-size:16px"></label>
+              <div style="display:grid;gap:6px"><span style="font-weight:700;font-size:15px">Como pagou</span>
+                <div style="display:flex;flex-wrap:wrap;gap:8px">
+                  <sc-for list="{{ formas }}" as="fm" hint-placeholder-count="4"><button onClick="{{ fm.pick }}" style="min-height:42px;padding:0 16px;border-radius:12px;border:0;font-weight:700;font-size:15px;cursor:pointer;background:{{ fm.bg }};color:{{ fm.fg }}">{{ fm.label }}</button></sc-for>
+                </div>
+              </div>
+              <sc-if value="{{ fErr }}" hint-placeholder-val="{{ false }}"><p style="margin:0;padding:10px 14px;border-radius:12px;background:var(--chipneg);color:var(--neg);font-size:15px;font-weight:700">{{ fErrText }}</p></sc-if>
+              <button onClick="{{ confirmPay }}" style="background:var(--pos);min-height:56px;border-radius:16px;border:0;color:var(--ink);font-weight:700;font-size:18px;cursor:pointer">Confirmar recebimento</button>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ sh.isClient }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;align-items:center;gap:14px">
+              <span style="width:56px;height:56px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:none;font:700 19px/1 'Familjen Grotesk',sans-serif;background:{{ sh.k.avBg }};color:{{ sh.k.avFg }}">{{ sh.k.ini }}</span>
+              <div style="flex:1;min-width:0"><h3 style="margin:0;font:700 22px/1.2 'Familjen Grotesk',sans-serif;color:var(--ink)">{{ sh.k.nome }}</h3><p style="margin:2px 0 0;color:var(--mut);font-size:15px">{{ sh.k.info }}</p></div>
+              <button onClick="{{ closeSheet }}" aria-label="Fechar" style="width:40px;height:40px;border-radius:50%;border:0;background:var(--inset);color:var(--mut);font-size:24px;line-height:1;cursor:pointer">×</button>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0 0">
+              <div style="padding:12px 14px;border-radius:16px;background:var(--inset)"><p style="margin:0;font-size:13px;color:var(--mut)">Deve</p><p style="margin:2px 0 0;font:700 22px/1.1 'Familjen Grotesk',sans-serif;font-variant-numeric:tabular-nums;color:{{ sh.k.saldoColor }}">{{ sh.k.saldo }}</p></div>
+              <div style="padding:12px 14px;border-radius:16px;background:var(--inset)"><p style="margin:0;font-size:13px;color:var(--mut)">Já pagou</p><p style="margin:2px 0 0;font:700 22px/1.1 'Familjen Grotesk',sans-serif;font-variant-numeric:tabular-nums;color:var(--pos)">{{ sh.k.pago }}</p></div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 18px">
+              <button onClick="{{ sh.k.newCharge }}" style="min-height:48px;border-radius:14px;border:0;background:var(--grad);color:var(--onacc);font-weight:700;cursor:pointer">Nova venda</button>
+              <a href="{{ sh.k.waHref }}" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:14px;background:var(--chippos);color:var(--pos);font-weight:700;text-decoration:none">Conversar</a>
+            </div>
+            <sc-if value="{{ sh.k.hasExtrato }}" hint-placeholder-val="{{ false }}">
+              <a href="{{ sh.k.extratoHref }}" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;min-height:48px;margin:-6px 0 18px;border-radius:14px;background:var(--grad);color:var(--onacc);font-weight:700;text-decoration:none">Enviar extrato do que está em aberto</a>
+            </sc-if>
+            <p style="margin:0 0 8px;font-size:14px;font-weight:700;color:var(--mut)">Compras</p>
+            <div style="display:grid;gap:1px;background:var(--divider);border-radius:18px;overflow:hidden;border:1px solid var(--divider)">
+              <sc-for list="{{ sh.k.rows }}" as="r" hint-placeholder-count="3">
+                <div style="background:var(--card)">
+                  <sc-if value="{{ r.head }}" hint-placeholder-val="{{ false }}">
+                    <div style="padding:12px 14px 8px;background:var(--inset)"><p style="margin:0;font-weight:700;color:var(--ink)">{{ r.title }}</p><p style="margin:2px 0 0;font-size:13px;color:var(--mut)">{{ r.hsub }}</p></div>
+                  </sc-if>
+                  <sc-if value="{{ r.row }}" hint-placeholder-val="{{ true }}">
+                    <button onClick="{{ r.open }}" style="display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;background:var(--card);border:0;text-align:left;cursor:pointer">
+                      <span style="flex:1;min-width:0;display:grid;gap:1px"><span style="font-weight:700">{{ r.desc }}</span><span style="justify-self:start;margin-top:4px;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:700;background:{{ r.chipBg }};color:{{ r.chipFg }}">{{ r.chip }}</span></span>
+                      <span style="font:700 17px/1.1 'Familjen Grotesk',sans-serif;font-variant-numeric:tabular-nums">{{ r.amt }}</span>
+                    </button>
+                  </sc-if>
+                </div>
+              </sc-for>
+            </div>
+            <sc-if value="{{ sh.k.empty }}" hint-placeholder-val="{{ false }}"><p style="margin:0;color:var(--mut);font-size:15px">Nenhuma venda ainda.</p></sc-if>
+            <sc-if value="{{ sh.k.hasPays }}" hint-placeholder-val="{{ false }}">
+              <p style="margin:18px 0 8px;font-size:14px;font-weight:700;color:var(--mut)">Histórico de pagamentos</p>
+              <div style="padding:4px 14px;border-radius:16px;background:var(--chippos)">
+                <sc-for list="{{ sh.k.pays }}" as="p" hint-placeholder-count="2">
+                  <div style="display:flex;align-items:center;gap:10px;padding:9px 0;font-size:15px">
+                    <span style="flex:1;min-width:0;display:grid"><span style="color:var(--pos)">{{ p.txt }}</span><span style="font-size:13px;color:var(--pos)">{{ p.desc }}</span></span>
+                    <strong style="font-variant-numeric:tabular-nums;color:var(--pos)">{{ p.amt }}</strong>
+                  </div>
+                </sc-for>
+              </div>
+            </sc-if>
+          </sc-if>
+
+          <sc-if value="{{ sh.isNewSale }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px"><h3 style="margin:0;font:700 22px/1.2 'Familjen Grotesk',sans-serif;color:var(--ink)">Nova venda</h3><button onClick="{{ closeSheet }}" aria-label="Fechar" style="width:40px;height:40px;border-radius:50%;border:0;background:var(--inset);color:var(--mut);font-size:24px;line-height:1;cursor:pointer">×</button></div>
+            <div style="display:grid;gap:14px">
+              <label style="display:grid;gap:6px;font-weight:700;font-size:15px">Cliente
+                <select value="{{ f.cliente }}" onChange="{{ fc.cliente }}" style="width:100%;min-height:50px;padding:11px 14px;border-radius:14px;border:1.5px solid var(--divider);background:var(--inset);font-weight:400;font-size:17px">
+                  <option value="">Escolha…</option>
+                  <sc-for list="{{ cliOpts }}" as="o" hint-placeholder-count="0"><option value="{{ o.id }}">{{ o.nome }}</option></sc-for>
+                </select>
+              </label>
+              <button onClick="{{ quickClient }}" style="justify-self:start;background:none;border:0;padding:4px 0;color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer">+ Cadastrar novo cliente (ou puxar da agenda)</button>
+              <label style="display:grid;gap:6px;font-weight:700;font-size:15px">O que vendeu<input value="{{ f.desc }}" onChange="{{ fc.desc }}" placeholder="Ex.: Bolsa e 2 cintos" style="width:100%;min-height:50px;padding:11px 14px;border-radius:14px;border:1.5px solid var(--divider);background:var(--inset);font-weight:400;font-size:17px"></label>
+              <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px">
+                <label style="display:grid;gap:6px;font-weight:700;font-size:15px">Valor total<span style="display:flex;align-items:center;border:1.5px solid var(--divider);border-radius:14px;background:var(--inset);padding-left:14px"><span style="font-weight:700;color:var(--mut)">R$</span><input value="{{ f.total }}" onChange="{{ fc.total }}" inputmode="decimal" placeholder="0,00" class="bare" style="width:100%;min-height:47px;padding:0 10px;border:0 !important;background:none !important;font-weight:400;font-size:17px"></span></label>
+                <label style="display:grid;gap:6px;font-weight:700;font-size:15px">Data da venda<input type="date" value="{{ f.data }}" onChange="{{ fc.data }}" style="width:100%;min-height:50px;padding:11px 14px;border-radius:14px;border:1.5px solid var(--divider);background:var(--inset);font-weight:400;font-size:17px;padding:11px 10px;font-size:16px"></label>
+              </div>
+              <label style="display:grid;gap:6px;font-weight:700;font-size:15px">Recebeu algo agora? <span style="font-weight:400;color:var(--mut);font-size:13px;margin-top:-6px">Entrada, opcional. Entra como pagamento na data da venda.</span><span style="display:flex;align-items:center;border:1.5px solid var(--divider);border-radius:14px;background:var(--inset);padding-left:14px"><span style="font-weight:700;color:var(--mut)">R$</span><input value="{{ f.entrada }}" onChange="{{ fc.entrada }}" inputmode="decimal" placeholder="0,00" class="bare" style="width:100%;min-height:47px;padding:0 10px;border:0 !important;background:none !important;font-weight:400;font-size:17px"></span></label>
+              <sc-if value="{{ hasRest }}" hint-placeholder-val="{{ false }}">
+                <div style="display:grid;gap:10px;padding:14px;border-radius:18px;background:var(--inset)">
+                  <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><span style="font-weight:700;color:var(--ink)">O que falta receber</span><strong style="font:700 20px/1 'Familjen Grotesk',sans-serif;font-variant-numeric:tabular-nums">{{ restTxt }}</strong></div>
+                  <sc-for list="{{ parcRows }}" as="r" hint-placeholder-count="1">
+                    <div style="display:grid;gap:6px;padding:10px;border-radius:14px;background:var(--card)">
+                      <div style="display:flex;align-items:center;justify-content:space-between"><span style="font-weight:700;font-size:14px;color:var(--mut)">{{ r.n }}</span>
+                        <sc-if value="{{ r.canRm }}" hint-placeholder-val="{{ false }}"><button onClick="{{ r.rm }}" aria-label="Remover parcela" style="width:30px;height:30px;border-radius:50%;border:0;background:var(--chipneg);color:var(--neg);font-size:18px;line-height:1;cursor:pointer">×</button></sc-if></div>
+                      <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px">
+                        <span style="display:flex;align-items:center;border:1.5px solid var(--divider);border-radius:14px;background:var(--inset);padding-left:14px"><span style="font-weight:700;color:var(--mut)">R$</span><input value="{{ r.valor }}" onChange="{{ r.setValor }}" inputmode="decimal" placeholder="{{ r.ph }}" class="bare" style="width:100%;min-height:47px;padding:0 10px;border:0 !important;background:none !important;font-weight:400;font-size:17px"></span>
+                        <input type="date" value="{{ r.venc }}" onChange="{{ r.setVenc }}" style="width:100%;min-height:50px;padding:11px 14px;border-radius:14px;border:1.5px solid var(--divider);background:var(--inset);font-weight:400;font-size:17px;padding:11px 8px;font-size:15px">
+                      </div>
+                    </div>
+                  </sc-for>
+                  <div style="display:flex;gap:8px;flex-wrap:wrap">
+                    <button onClick="{{ addParc }}" style="min-height:42px;padding:0 14px;border-radius:12px;border:0;background:var(--chipblue);color:var(--ink);font-weight:700;cursor:pointer">+ Parcela</button>
+                    <button onClick="{{ divide }}" style="min-height:42px;padding:0 14px;border-radius:12px;border:0;background:var(--chipblue);color:var(--ink);font-weight:700;cursor:pointer">Dividir igualmente</button>
+                  </div>
+                </div>
+              </sc-if>
+              <sc-if value="{{ fNote }}" hint-placeholder-val="{{ false }}"><p style="margin:-4px 0 0;font-size:15px;font-weight:700;color:{{ fNoteColor }}">{{ fNoteText }}</p></sc-if>
+              <sc-if value="{{ fErr }}" hint-placeholder-val="{{ false }}"><p style="margin:0;padding:10px 14px;border-radius:12px;background:var(--chipneg);color:var(--neg);font-size:15px;font-weight:700">{{ fErrText }}</p></sc-if>
+              <button onClick="{{ createSale }}" style="min-height:56px;border-radius:16px;border:0;background:var(--grad);color:var(--onacc);font-weight:700;font-size:18px;cursor:pointer">Salvar venda</button>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ sh.isNewClient }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px"><h3 style="margin:0;font:700 22px/1.2 'Familjen Grotesk',sans-serif;color:var(--ink)">Novo cliente</h3><button onClick="{{ closeSheet }}" aria-label="Fechar" style="width:40px;height:40px;border-radius:50%;border:0;background:var(--inset);color:var(--mut);font-size:24px;line-height:1;cursor:pointer">×</button></div>
+            <div style="display:grid;gap:14px">
+              <button onClick="{{ pickContact }}" style="display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:14px;border:0;background:var(--chippos);color:var(--pos);font-weight:700;font-size:16px;cursor:pointer"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="15" height="18" rx="2.5"></rect><circle cx="11.5" cy="10" r="2.5"></circle><path d="M7.5 16.5c.6-1.8 2-2.7 4-2.7s3.400.9 4 2.700M21 8v3M21 13v3"></path></svg>Buscar na agenda do celular</button>
+              <sc-if value="{{ hasTelOpts }}" hint-placeholder-val="{{ false }}">
+                <div style="display:grid;gap:6px"><span style="font-size:14px;color:var(--mut)">Esse contato tem mais de um número. Toque no certo:</span>
+                  <div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{ telOpts }}" as="tl" hint-placeholder-count="2"><button onClick="{{ tl.pick }}" style="min-height:40px;padding:0 14px;border-radius:12px;border:0;background:var(--chipblue);color:var(--ink);font-weight:700;cursor:pointer">{{ tl.txt }}</button></sc-for></div>
+                </div>
+              </sc-if>
+              <label style="display:grid;gap:6px;font-weight:700;font-size:15px">Nome<input value="{{ f.nome }}" onChange="{{ fc.nome }}" placeholder="Ex.: Maria Silva" style="width:100%;min-height:50px;padding:11px 14px;border-radius:14px;border:1.5px solid var(--divider);background:var(--inset);font-weight:400;font-size:17px"></label>
+              <label style="display:grid;gap:6px;font-weight:700;font-size:15px">WhatsApp<input value="{{ f.fone }}" onChange="{{ fc.fone }}" inputmode="tel" placeholder="(11) 98765-4321" style="width:100%;min-height:50px;padding:11px 14px;border-radius:14px;border:1.5px solid var(--divider);background:var(--inset);font-weight:400;font-size:17px"></label>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+                <label style="display:grid;gap:6px;font-weight:700;font-size:15px">Mensalidade <span style="font-weight:400;color:var(--mut);font-size:13px;margin-top:-6px">opcional</span><input value="{{ f.mensal }}" onChange="{{ fc.mensal }}" inputmode="decimal" placeholder="R$ 0,00" style="width:100%;min-height:50px;padding:11px 14px;border-radius:14px;border:1.5px solid var(--divider);background:var(--inset);font-weight:400;font-size:17px"></label>
+                <label style="display:grid;gap:6px;font-weight:700;font-size:15px">Dia do venc. <span style="font-weight:400;color:var(--mut);font-size:13px;margin-top:-6px">1 a 31</span><input value="{{ f.dia }}" onChange="{{ fc.dia }}" inputmode="numeric" placeholder="10" style="width:100%;min-height:50px;padding:11px 14px;border-radius:14px;border:1.5px solid var(--divider);background:var(--inset);font-weight:400;font-size:17px"></label>
+              </div>
+              <sc-if value="{{ fErr }}" hint-placeholder-val="{{ false }}"><p style="margin:0;padding:10px 14px;border-radius:12px;background:var(--chipneg);color:var(--neg);font-size:15px;font-weight:700">{{ fErrText }}</p></sc-if>
+              <button onClick="{{ createClient }}" style="min-height:56px;border-radius:16px;border:0;background:var(--grad);color:var(--onacc);font-weight:700;font-size:18px;cursor:pointer">Salvar cliente</button>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;firstRun&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Teste&quot;},&quot;startTab&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;hoje&quot;,&quot;cobrancas&quot;,&quot;clientes&quot;,&quot;meses&quot;,&quot;ajustes&quot;],&quot;default&quot;:&quot;hoje&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Teste&quot;}}">
+const MESES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const DIAS=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+const BRL=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'});
+const money=c=>BRL.format((c||0)/100);
+const AV=[['var(--chipblue)','var(--blue)'],['var(--chippos)','var(--pos)'],['var(--chipneg)','var(--warn)'],['var(--chipvio)','var(--vio)'],['var(--chipwarn)','var(--warn)'],['var(--chipcyan)','var(--cyan)']];
+const ST={lembrete:['var(--chipblue)','var(--ink)','var(--mut)'],hoje:['var(--chipwarn)','var(--warn)','var(--warn)'],atraso:['var(--chipneg)','var(--neg)','var(--neg)'],firme:['var(--neg)','#FFFFFF','var(--neg)'],paga:['var(--chippos)','var(--pos)','var(--pos)']};
+const ETAPA={lembrete:'Lembrete antes do vencimento',hoje:'No dia do vencimento',atraso:'Atraso leve (1 a 6 dias)',firme:'Atraso firme (7 dias ou mais)'};
+const TPL={
+  lembrete:"Oi, {nome}! Tudo bem? Passando para lembrar que o pagamento referente a {descricao} ({valor}) vence em {vencimento}.\n\n{instrucoes}\n\nObrigado!",
+  hoje:"Oi, {nome}! Hoje é o vencimento do pagamento referente a {descricao} ({valor}).\n\n{instrucoes}\n\nSe já pagou, pode desconsiderar.",
+  atraso:"Oi, {nome}, tudo certo? O pagamento referente a {descricao} ({valor}) venceu em {vencimento} e ainda não localizei. Se já pagou, me mande o comprovante, por favor.\n\n{instrucoes}",
+  firme:"Olá, {nome}. O pagamento referente a {descricao}, no valor de {valor}, está em aberto desde {vencimento} ({dias} dias). Preciso que seja regularizado. Se estiver com alguma dificuldade, me avise para combinarmos.\n\n{instrucoes}"
+};
+const AVISO="Vou mandar o código Pix na próxima mensagem. É só tocar e segurar nele, escolher Copiar e colar no app do seu banco, na opção Pix copia e cola.";
+const pad=n=>String(n).padStart(2,'0');
+const toStr=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parseD=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d);};
+const today=()=>toStr(new Date());
+const addDays=(s,n)=>{const d=parseD(s);d.setDate(d.getDate()+n);return toStr(d);};
+const diff=(a,b)=>Math.round((parseD(a)-parseD(b))/864e5);
+const fmtD=s=>{const [,m,d]=s.split('-');return `${d}/${m}`;};
+const fmtDL=s=>{const [y,m,d]=s.split('-');return `${d}/${m}/${y}`;};
+const plural=(n,a,b)=>n===1?a:b;
+const first=n=>String(n||'').trim().split(/\s+/)[0]||'';
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+function parseMoney(s){s=String(s||'').replace(/[^\d,.]/g,'');if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');const v=Math.round(parseFloat(s)*100);return Number.isFinite(v)&&v>0?v:null;}
+function hashN(s){let h=0;for(const ch of String(s))h=(h*31+ch.charCodeAt(0))>>>0;return h;}
+function ini(n){const p=String(n||'?').trim().split(/\s+/);return((p[0]||'?')[0]+(p.length>1?p[p.length-1][0]:'')).toUpperCase();}
+function fmtFone(f){const d=String(f||'').replace(/\D/g,'');return d.length===11?`(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}`:f||'Sem WhatsApp';}
+function crc16(str){let c=0xFFFF;for(let i=0;i<str.length;i++){c^=str.charCodeAt(i)<<8;for(let j=0;j<8;j++){c=(c&0x8000)?((c<<1)^0x1021):(c<<1);c&=0xFFFF;}}return c.toString(16).toUpperCase().padStart(4,'0');}
+const tlv=(id,v)=>id+String(v.length).padStart(2,'0')+v;
+const ascii=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\x20-\x7E]/g,'').trim();
+function pixKey(st){const k=String(st.pixChave||'').trim();if(!k)return'';if(st.pixTipo==='cpf')return k.replace(/\D/g,'');if(st.pixTipo==='celular'){let d=k.replace(/\D/g,'');if(!d.startsWith('55'))d='55'+d;return'+'+d;}if(st.pixTipo==='email')return k.toLowerCase();return k;}
+function pixPayload(st,cents,txid){const key=pixKey(st);if(!key)return'';const p=tlv('00','01')+tlv('26',tlv('00','br.gov.bcb.pix')+tlv('01',key))+tlv('52','0000')+tlv('53','986')+tlv('54',(cents/100).toFixed(2))+tlv('58','BR')+tlv('59',ascii(st.nome).slice(0,25)||'RECEBEDOR')+tlv('60',ascii(st.cidade).toUpperCase().slice(0,15)||'BRASIL')+tlv('62',tlv('05',String(txid).replace(/[^A-Za-z0-9]/g,'').slice(0,25)||'***'))+'6304';return p+crc16(p);}
+const uid=()=>(Date.now().toString(36)+Math.random().toString(36).slice(2,6)).toUpperCase();
+
+const pagos=c=>c.pagamentos||[];
+const somaPag=c=>pagos(c).reduce((x,p)=>x+p.valor,0);
+const tot=c=>c.combinado!=null?c.combinado:c.valor;
+const resta=c=>Math.max(0,tot(c)-somaPag(c));
+const FORMAS=['Pix','Dinheiro','Cartão','Outro'];
+const inp=n=>(n/100).toFixed(2).replace('.',',');
+const byV=(a,b)=>a.venc.localeCompare(b.venc);
+function norm(d){return{clientes:d.clientes||[],compras:d.compras||[],cobrancas:(d.cobrancas||[]).map(c=>{const comb=c.combinado!=null?c.combinado:c.valor;const pg=c.pagamentos||(c.status==='paga'?[{id:uid(),data:c.pagaEm||today(),valor:comb,forma:''}]:[]);return{...c,combinado:comb,pagamentos:pg,contatos:c.contatos||[]};})};}
+function normFone(t){let d=String(t||'').replace(/\D/g,'');if(d.length>=12&&d.startsWith('55'))d=d.slice(2);if(d.length>=11&&d.startsWith('0'))d=d.slice(1);return d;}
+
+function demoData(){
+  const t=today();
+  const cl=[['c1','Ana Souza','11987654321',25000,Number(t.slice(8))],['c2','Bruno Lima','11991234567',0,0],['c3','Carla Mendes','21998765432',0,0],['c4','Diego Rocha','11976543210',25000,Number(addDays(t,2).slice(8))],['c5','Elaine Prado','31987651234',0,0],['c6','Fábio Nunes','11965432109',15000,5],['c7','Gabriela Torres','11954321098',0,0]]
+    .map(([id,nome,fone,mensalidade,dia])=>({id,nome,fone,mensalidade,dia}));
+  const k=(id,c,desc,valor,dv,paidD,contatos)=>({id,clienteId:c,descricao:desc,valor,venc:addDays(t,dv),status:paidD==null?'aberta':'paga',pagaEm:paidD==null?null:addDays(t,paidD),contatos:contatos||[]});
+  const mes=MESES[new Date().getMonth()];
+  const cobs=[
+    k('K1','c1',`Mensalidade de ${mes}`,25003,0),
+    k('K2','c2','Aulas de violão',18002,-3,null,[{data:addDays(t,-5),etapa:'lembrete'}]),
+    k('K3','c3','Bolo de aniversário',9501,-9,null,[{data:addDays(t,-9),etapa:'hoje'},{data:addDays(t,-6),etapa:'atraso'}]),
+    k('K4','c4',`Mensalidade de ${mes}`,25004,2),
+    k('K5','c5','Conserto da máquina',32005,5),
+    k('K6','c6','Mensalidade anterior',15006,-8,-6),
+    k('K7','c1','Mensalidade anterior',25001,-30,-29),
+    k('K8','c7','Encomenda de salgados',12007,12),
+    k('K9','c7','Encomenda de doces',8508,-1,-1),
+    k('K10','c2','Aulas de violão',18009,-33,-30)
+  ];
+  cobs.push(
+    {id:'K11',clienteId:'c5',compraId:'P1',parcela:1,parcelas:2,descricao:'Bolsa e 2 cintos',combinado:30000,valor:30000,venc:addDays(t,-12),status:'paga',pagaEm:addDays(t,-12),pagamentos:[{id:'G1',data:addDays(t,-12),valor:30000,forma:'Pix'}],contatos:[]},
+    {id:'K12',clienteId:'c5',compraId:'P1',parcela:2,parcelas:2,descricao:'Bolsa e 2 cintos',combinado:20000,valor:20001,venc:addDays(t,10),status:'aberta',pagaEm:null,pagamentos:[],contatos:[]}
+  );
+  return norm({clientes:cl,compras:[{id:'P1',clienteId:'c5',descricao:'Bolsa e 2 cintos',total:50000,data:addDays(t,-12)}],cobrancas:cobs});
+}
+const KEY='caderninho:v2',OLD='caderninho:v1',OLD2='caderninho.v1';
+const isReal=()=>{try{return window.matchMedia('(max-width:520px)').matches||window.matchMedia('(display-mode: standalone)').matches;}catch(e){return false;}};
+function emptyF(){return{cliente:'',desc:'',total:'',data:today(),entrada:'',parcs:[{valor:'',venc:addDays(today(),30)}],nome:'',fone:'',mensal:'',dia:'',telOpts:[]};}
+function emptyP(){return{valor:'',data:today(),forma:'Pix'};}
+
+class Component extends DCLogic {
+  state = (()=>{const real=isReal();let sv=null;try{sv=JSON.parse(localStorage.getItem(KEY)||'null')||JSON.parse(localStorage.getItem(OLD)||localStorage.getItem(OLD2)||'null');if(sv&&sv.settings&&sv.settings.centavos===undefined)sv.settings={...sv.settings,centavos:sv.settings.centavosId!==false};}catch(e){}
+    const fr=this.props.firstRun||(real&&!sv);const d=sv?norm(sv):fr?norm({}):demoData();return{real,
+    tab:this.props.startTab||'hoje',filtro:'abertas',sheet:null,busca:'',cliQ:'',mOff:0,snack:null,f:emptyF(),pf:emptyP(),err:'',
+    settings:sv&&sv.settings?sv.settings:{nome:fr?'':'Eduardo',cidade:'São Paulo',pixTipo:'email',pixChave:fr?'':'eduardo@email.com',centavos:true},
+    clientes:d.clientes,compras:d.compras,cobrancas:d.cobrancas,clock:''};})();
+  scrollRef = React.createRef();
+  componentDidMount(){try{const raw=localStorage.getItem(OLD)||localStorage.getItem(OLD2);if(raw&&!localStorage.getItem(KEY)){if(!localStorage.getItem('caderninho:v1-original'))localStorage.setItem('caderninho:v1-original',raw);const s0=this.state;localStorage.setItem(KEY,JSON.stringify({clientes:s0.clientes,compras:s0.compras,cobrancas:s0.cobrancas,settings:s0.settings}));}}catch(e){}this.applyTheme();try{this.mq=matchMedia('(prefers-color-scheme: dark)');this.mqf=()=>this.applyTheme();this.mq.addEventListener('change',this.mqf);}catch(e){}this.tick();this.iv=setInterval(()=>this.tick(),30000);this.rs=()=>{const r=isReal();if(r!==this.state.real)this.setState({real:r});};window.addEventListener('resize',this.rs);}
+  componentWillUnmount(){try{this.mq.removeEventListener('change',this.mqf);}catch(e){}clearInterval(this.iv);clearTimeout(this.st);window.removeEventListener('resize',this.rs);}
+  componentDidUpdate(pp,ps){if(ps&&ps.settings!==this.state.settings&&ps.settings.theme!==this.state.settings.theme)this.applyTheme();
+    const s=this.state;if(!ps||ps.clientes!==s.clientes||ps.cobrancas!==s.cobrancas||ps.compras!==s.compras||ps.settings!==s.settings){try{localStorage.setItem(KEY,JSON.stringify({clientes:s.clientes,compras:s.compras,cobrancas:s.cobrancas,settings:s.settings}));}catch(e){}}
+    if(pp.firstRun!==this.props.firstRun){this.props.firstRun?this.wipe(true):this.loadDemo();}
+    if(pp.startTab!==this.props.startTab&&this.props.startTab)this.setState({tab:this.props.startTab});
+  }
+  tick(){const d=new Date();this.setState({clock:`${pad(d.getHours())}:${pad(d.getMinutes())}`});}
+  goTab(t){this.setState({tab:t,sheet:null});if(this.scrollRef.current)this.scrollRef.current.scrollTop=0;}
+  applyTheme(){try{const t=this.state.settings.theme||'dark';const dark=t==='auto'?matchMedia('(prefers-color-scheme: dark)').matches:t!=='light';const r=document.documentElement;r.setAttribute('data-theme',dark?'dark':'light');const m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',dark?'#030911':'#EAF8F8');}catch(e){}}
+  toast(msg,undo){clearTimeout(this.st);this.setState({snack:{msg,undo}});this.st=setTimeout(()=>this.setState({snack:null}),4800);}
+  cli(id){return this.state.clientes.find(c=>c.id===id);}
+  info(c){
+    if(c.status==='paga')return{etapa:'paga',label:`Paga em ${fmtD(c.pagaEm)}`,dias:0};
+    const d=diff(today(),c.venc);
+    if(d<0)return{etapa:'lembrete',label:`Vence em ${-d} ${plural(-d,'dia','dias')}`,dias:d};
+    if(d===0)return{etapa:'hoje',label:'Vence hoje',dias:0};
+    return{etapa:d<7?'atraso':'firme',label:`Atrasada há ${d} ${plural(d,'dia','dias')}`,dias:d};
+  }
+  precisa(c){
+    if(c.status==='paga')return false;const d=diff(today(),c.venc);if(d<-2)return false;
+    let p=-2;for(const q of[-2,0,3,7])if(q<=d)p=q;if(d>=14)p=Math.floor(d/7)*7;
+    const ponto=addDays(c.venc,p);const u=(c.contatos||[]).map(x=>x.data).sort().pop();return!u||u<ponto;
+  }
+  msg(c){
+    const cl=this.cli(c.clienteId)||{};const i=this.info(c);const et=i.etapa==='paga'?'hoje':i.etapa;
+    const tem=!!pixPayload(this.state.settings,c.valor,c.id);
+    const desc=c.descricao+(c.parcelas>1?` (parcela ${c.parcela} de ${c.parcelas})`:'')+(somaPag(c)>0?' (restante)':'');
+    return TPL[et].replaceAll('{instrucoes}',tem?AVISO:'(cadastre sua chave Pix em Ajustes)').replaceAll('{nome}',first(cl.nome)).replaceAll('{valor}',money(c.valor)).replaceAll('{descricao}',desc).replaceAll('{vencimento}',fmtDL(c.venc)).replaceAll('{dias}',Math.max(i.dias,0));
+  }
+  waNum(cl){let f=String((cl||{}).fone||'').replace(/\D/g,'');if(f&&!f.startsWith('55'))f='55'+f;return f;}
+  updC(id,fn){this.setState(s=>({cobrancas:s.cobrancas.map(c=>c.id===id?fn(c):c)}));}
+
+  // pagamentos
+  aplicaPag(x,pg){
+    const paid=pg.reduce((a,p)=>a+p.valor,0);const rest=Math.max(0,tot(x)-paid);
+    if(rest<=0)return{...x,pagamentos:pg,status:'paga',pagaEm:pg.map(p=>p.data).sort().pop()};
+    return{...x,pagamentos:pg,status:'aberta',pagaEm:null,valor:this.unique(rest,[],x.id)};
+  }
+  openPay(id){const c=this.state.cobrancas.find(x=>x.id===id);this.setState({sheet:{t:'pay',id},pf:{valor:inp(resta(c)),data:today(),forma:'Pix'},err:''});}
+  confirmPay(){
+    const s=this.state;const c=s.cobrancas.find(x=>x.id===s.sheet.id);const pf=s.pf;const v=parseMoney(pf.valor);const r=resta(c);
+    if(!v)return this.setState({err:'Informe o valor recebido.'});
+    if(v>r)return this.setState({err:`O valor passa do que falta (${money(r)}).`});
+    if(!pf.data)return this.setState({err:'Informe a data do pagamento.'});
+    if(pf.data>today())return this.setState({err:'A data do pagamento não pode ser no futuro.'});
+    const prev={...c};const nm=first((this.cli(c.clienteId)||{}).nome);
+    this.updC(c.id,x=>this.aplicaPag(x,[...pagos(x),{id:uid(),data:pf.data,valor:v,forma:pf.forma}]));
+    this.setState({sheet:null,err:''});
+    const falta=r-v;
+    this.toast(falta>0?`${money(v)} de ${nm} registrado. Faltam ${money(falta)}`:`Pagamento de ${nm} registrado`,()=>{this.updC(c.id,()=>prev);this.setState({snack:null});});
+  }
+  removePay(cid,pid){
+    const c=this.state.cobrancas.find(x=>x.id===cid);const prev={...c};
+    this.updC(cid,x=>this.aplicaPag(x,pagos(x).filter(p=>p.id!==pid)));
+    this.toast('Pagamento removido',()=>{this.updC(cid,()=>prev);this.setState({snack:null});});
+  }
+  reopen(id){const c=this.state.cobrancas.find(x=>x.id===id);const l=pagos(c);if(l.length)this.removePay(id,l[l.length-1].id);}
+  sent(id){
+    const c=this.state.cobrancas.find(x=>x.id===id);const e=this.info(c).etapa;
+    this.updC(id,x=>({...x,contatos:[...(x.contatos||[]),{data:today(),etapa:e}]}));
+    this.setState({sheet:null});this.toast(`Cobrança enviada para ${first((this.cli(c.clienteId)||{}).nome)}`);
+  }
+  del(id){
+    const c=this.state.cobrancas.find(x=>x.id===id);const idx=this.state.cobrancas.indexOf(c);
+    this.setState(s=>({cobrancas:s.cobrancas.filter(x=>x.id!==id),sheet:null}));
+    this.toast('Cobrança excluída',()=>{this.setState(s=>{const a=[...s.cobrancas];a.splice(idx,0,c);return{cobrancas:a,snack:null};});});
+  }
+  copy(id){const c=this.state.cobrancas.find(x=>x.id===id);const p=pixPayload(this.state.settings,c.valor,c.id);if(!p){this.toast('Cadastre sua chave Pix em Ajustes');return;}try{navigator.clipboard.writeText(p);}catch(e){}this.toast('Código Pix copiado');}
+  unique(base,extra,exceptId){if(!this.state.settings.centavos)return base;const u=new Set([...this.state.cobrancas.filter(c=>c.status!=='paga'&&c.id!==exceptId).map(c=>c.valor),...(extra||[])]);for(let k=1;k<100;k++)if(!u.has(base+k))return base+k;return base;}
+
+  // venda
+  openNewSale(cid){this.setState({sheet:{t:'newSale'},f:{...emptyF(),cliente:cid||''},err:''});}
+  openNewClient(){this.setState(s=>({sheet:{t:'newClient',back:s.sheet&&s.sheet.t==='newSale'?s.f:null},f:{...s.f,nome:'',fone:'',mensal:'',dia:'',telOpts:[]},err:''}));}
+  setF(k,v){this.setState(st=>({f:{...st.f,[k]:v},err:''}));}
+  setParc(i,k,v){this.setState(st=>({f:{...st.f,parcs:st.f.parcs.map((p,j)=>j===i?{...p,[k]:v}:p)},err:''}));}
+  addParc(){this.setState(s=>{const l=s.f.parcs;const last=l[l.length-1];return{f:{...s.f,parcs:[...l,{valor:'',venc:addDays(last.venc||today(),30)}]}};});}
+  rmParc(i){this.setState(s=>({f:{...s.f,parcs:s.f.parcs.filter((p,j)=>j!==i)},err:''}));}
+  divide(){
+    const f=this.state.f;const rest=(parseMoney(f.total)||0)-(parseMoney(f.entrada)||0);
+    if(rest<=0)return this.toast('Preencha o valor total primeiro.');
+    const n=f.parcs.length;const base=Math.floor(rest/n);const sobra=rest-base*n;
+    this.setState(s=>({f:{...s.f,parcs:s.f.parcs.map((p,i)=>({...p,valor:inp(base+(i===n-1?sobra:0))}))},err:''}));
+  }
+  createSale(){
+    const f=this.state.f;const total=parseMoney(f.total);const entrada=parseMoney(f.entrada)||0;
+    if(!f.cliente)return this.setState({err:'Escolha o cliente.'});
+    if(!f.desc.trim())return this.setState({err:'Escreva o que foi vendido.'});
+    if(!total)return this.setState({err:'Informe o valor total da venda.'});
+    if(!f.data)return this.setState({err:'Informe a data da venda.'});
+    if(entrada>total)return this.setState({err:'A entrada passa do valor total.'});
+    if(entrada&&f.data>today())return this.setState({err:'Com entrada recebida, a data da venda não pode ser no futuro.'});
+    const rest=total-entrada;let ps=[];
+    if(rest>0){
+      ps=f.parcs.map(p=>({v:parseMoney(p.valor),venc:p.venc}));
+      if(ps.length===1&&!ps[0].v)ps[0].v=rest;
+      if(ps.some(p=>!p.v))return this.setState({err:'Preencha o valor de cada parcela.'});
+      if(ps.some(p=>!p.venc))return this.setState({err:'Informe a data de cada parcela.'});
+      const sum=ps.reduce((a,p)=>a+p.v,0);
+      if(sum!==rest)return this.setState({err:sum<rest?`Faltam ${money(rest-sum)} para fechar o total.`:`As parcelas passam ${money(sum-rest)} do total.`});
+    }
+    const N=ps.length+(entrada?1:0);const pid=uid();const desc=f.desc.trim();const used=[];const novas=[];let n=0;
+    if(entrada){n++;novas.push({id:uid(),clienteId:f.cliente,compraId:pid,parcela:n,parcelas:N,descricao:desc,combinado:entrada,valor:entrada,venc:f.data,status:'paga',pagaEm:f.data,pagamentos:[{id:uid(),data:f.data,valor:entrada,forma:''}],contatos:[]});}
+    ps.forEach(p=>{n++;const valor=this.unique(p.v,used);used.push(valor);novas.push({id:uid(),clienteId:f.cliente,compraId:pid,parcela:n,parcelas:N,descricao:desc,combinado:p.v,valor,venc:p.venc,status:'aberta',pagaEm:null,pagamentos:[],contatos:[]});});
+    this.setState(s=>({compras:[...s.compras,{id:pid,clienteId:f.cliente,descricao:desc,total,data:f.data}],cobrancas:[...s.cobrancas,...novas],sheet:null,f:emptyF(),err:''}));
+    this.toast(rest>0?`Venda de ${money(total)} salva. Falta receber ${money(rest)}`:`Venda de ${money(total)} salva, paga`);
+  }
+  createClient(){
+    const f=this.state.f;
+    if(!f.nome.trim())return this.setState({err:'Informe o nome.'});
+    const d=normFone(f.fone);if(d.length<10)return this.setState({err:'Informe um WhatsApp com DDD.'});
+    const id=uid();const back=this.state.sheet&&this.state.sheet.back;
+    this.setState(s=>({clientes:[...s.clientes,{id,nome:f.nome.trim(),fone:d,mensalidade:parseMoney(f.mensal)||0,dia:Number(f.dia)||0}],
+      sheet:back?{t:'newSale'}:null,f:back?{...back,cliente:id}:emptyF(),err:''}));
+    this.toast(`${first(f.nome)} adicionado`);
+  }
+
+  // agenda do celular
+  async pickContact(){
+    if(!('contacts' in navigator&&'ContactsManager' in window)){this.toast('A agenda só abre no Chrome do Android. Digite o contato por enquanto.');return;}
+    try{
+      const r=await navigator.contacts.select(['name','tel'],{multiple:false});
+      if(!r||!r.length)return;
+      const c=r[0];const nome=(c.name&&c.name[0])||'';const tels=[...new Set((c.tel||[]).map(normFone).filter(Boolean))];
+      this.setState(st=>({f:{...st.f,nome:nome||st.f.nome,fone:tels[0]?fmtFone(tels[0]):st.f.fone,telOpts:tels.length>1?tels:[]},err:''}));
+      if(!tels.length)this.toast('Esse contato não tem telefone.');
+    }catch(e){}
+  }
+
+  // backup
+  backupObj(){const s=this.state;return{app:'caderninho',v:2,exportadoEm:new Date().toISOString(),settings:s.settings,clientes:s.clientes,compras:s.compras,cobrancas:s.cobrancas};}
+  markBackup(){this.setState(x=>({settings:{...x.settings,lastBackup:today()}}));}
+  async enviarBackup(){
+    const json=JSON.stringify(this.backupObj(),null,2);const name=`caderninho-backup-${today()}.json`;
+    try{const file=new File([json],name,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Backup do Caderninho'});this.markBackup();this.toast('Backup enviado');return;}}catch(e){if(e&&e.name==='AbortError')return;}
+    const b=new Blob([json],{type:'application/json'});const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000);
+    this.markBackup();this.toast('Backup baixado');
+  }
+  copiarBackup(){
+    const json=JSON.stringify(this.backupObj(),null,2);
+    const ok=()=>{this.markBackup();this.toast('Backup copiado. Cole numa conversa ou nota para guardar.');};
+    const fb=()=>{try{const t=document.createElement('textarea');t.value=json;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();const r=document.execCommand('copy');t.remove();r?ok():this.toast('Não consegui copiar.');}catch(e){this.toast('Não consegui copiar.');}};
+    try{navigator.clipboard.writeText(json).then(ok,fb);}catch(e){fb();}
+  }
+  importar(file){
+    if(!file)return;const rd=new FileReader();
+    rd.onload=()=>{
+      let d;try{d=JSON.parse(rd.result);}catch(e){this.toast('Esse arquivo não é um backup válido.');return;}
+      if(!d||!Array.isArray(d.clientes)||!Array.isArray(d.cobrancas)){this.toast('Esse arquivo não é um backup do Caderninho.');return;}
+      const n=d.cobrancas.length,m=d.clientes.length;
+      if(!window.confirm(`Restaurar backup com ${m} ${plural(m,'cliente','clientes')} e ${n} ${plural(n,'cobrança','cobranças')}? Isso substitui o que está no app agora.`))return;
+      try{localStorage.setItem('caderninho:antes-de-restaurar',JSON.stringify(this.backupObj()));}catch(e){}
+      const x=norm(d);this.setState(s=>({...x,settings:{...s.settings,...(d.settings||{})},sheet:null}));this.toast('Backup restaurado');
+    };
+    rd.onerror=()=>this.toast('Não consegui ler o arquivo.');rd.readAsText(file);
+  }
+  loadDemo(){const d=demoData();this.setState(s=>({...d,settings:{...s.settings,nome:s.settings.nome||'Eduardo',pixChave:s.settings.pixChave||'eduardo@email.com'},sheet:null}));this.toast('Dados de exemplo carregados');}
+  wipe(silent){this.setState(s=>({clientes:[],compras:[],cobrancas:[],sheet:null,settings:{...s.settings,nome:'',pixChave:''}}));if(silent!==true)this.toast('Tudo apagado');}
+
+  item(c){
+    const cl=this.cli(c.clienteId)||{nome:'Cliente removido'};const i=this.info(c);const st=ST[i.etapa];const a=AV[hashN(cl.nome)%6];
+    const open=c.status!=='paga';const pg=somaPag(c);const desc=c.descricao+(c.parcelas>1?` · ${c.parcela}/${c.parcelas}`:'');
+    return{id:c.id,nome:cl.nome,ini:ini(cl.nome),avBg:a[0],avFg:a[1],desc,sub:open?`${desc}, vence ${fmtD(c.venc)}${pg>0?` · já pagou ${money(pg)}`:''}`:desc,
+      parcLabel:c.parcelas>1?`Parcela ${c.parcela} de ${c.parcelas}`:c.descricao,
+      chip:i.label,chipBg:st[0],chipFg:st[1],stripe:st[2],amt:open?money(c.valor):money(pg||c.valor),
+      open:()=>this.setState({sheet:{t:'charge',id:c.id}}),paid:()=>this.openPay(c.id)};
+  }
+  extrato(cl){
+    const ab=this.state.cobrancas.filter(c=>c.clienteId===cl.id&&c.status!=='paga').sort(byV);
+    const linhas=ab.map(c=>`• ${c.descricao}${c.parcelas>1?` (parcela ${c.parcela}/${c.parcelas})`:''}: ${money(resta(c))}, vence ${fmtDL(c.venc)}`);
+    const total=ab.reduce((x,c)=>x+resta(c),0);
+    return `Oi, ${first(cl.nome)}! Segue o resumo do que está em aberto:\n\n${linhas.join('\n')}\n\nTotal: ${money(total)}\n\nQualquer dúvida é só me chamar.`;
+  }
+  renderVals(){this.applyTheme();
+    const s=this.state;const t=today();const now=new Date();
+    const ab=s.cobrancas.filter(c=>c.status!=='paga');
+    const total=ab.reduce((x,c)=>x+c.valor,0);
+    const late=ab.filter(c=>diff(t,c.venc)>0);
+    const week=ab.filter(c=>{const d=diff(c.venc,t);return d>=0&&d<=7;});
+    const doMes=s.cobrancas.filter(c=>c.venc.slice(0,7)===t.slice(0,7));
+    const cob=doMes.reduce((x,c)=>x+tot(c),0);const got=doMes.reduce((x,c)=>x+Math.min(somaPag(c),tot(c)),0);
+    const cobrar=ab.filter(c=>this.precisa(c)).sort(byV);
+    const prox=ab.filter(c=>!cobrar.includes(c)&&diff(c.venc,t)>=0&&diff(c.venc,t)<=7).sort(byV);
+    const h=now.getHours();const nome=first(s.settings.nome);
+    const steps=[[!!s.settings.pixChave,'Cadastre sua chave Pix','Assim o código sai pronto nas mensagens.','Cadastrar',()=>this.goTab('ajustes')],
+      [s.clientes.length>0,'Adicione seu primeiro cliente','Nome e WhatsApp já bastam. Dá para puxar da agenda.','Adicionar',()=>this.openNewClient()],
+      [s.cobrancas.length>0,'Registre sua primeira venda','Valor, o que entrou agora e quando recebe o resto.','Vender',()=>this.openNewSale()]]
+      .map(([ok,tt,d,b,go],i)=>({n:ok?'✓':String(i+1),nBg:ok?'var(--chippos)':'var(--chipblue)',nFg:ok?'var(--pos)':'var(--ink)',t:tt,d,b,go,todo:!ok,deco:ok?'line-through':'none',tColor:ok?'var(--mut)':'var(--ink)'}));
+    const lb=s.settings.lastBackup;const bd=lb?diff(t,lb):null;
+
+    // busca
+    let buscaRes=[],buscaMsg='';const alvo=parseMoney(s.busca);
+    if(alvo){const ex=ab.filter(c=>c.valor===alvo);if(ex.length)buscaRes=ex.map(c=>this.item(c));
+      else{const pr=ab.filter(c=>Math.floor(c.valor/100)===Math.floor(alvo/100));buscaRes=pr.map(c=>this.item(c));buscaMsg=`Nenhuma cobrança com exatamente ${money(alvo)}.${pr.length?' Valores parecidos:':''}`;}}
+
+    // cobranças + recebimentos
+    const allPays=s.cobrancas.flatMap(c=>pagos(c).map(p=>({c,p}))).sort((a,b)=>b.p.data.localeCompare(a.p.data));
+    const rec=s.filtro==='rec';
+    const F={abertas:['Abertas',c=>c.status!=='paga'],atrasadas:['Atrasadas',c=>c.status!=='paga'&&diff(t,c.venc)>0],pagas:['Pagas',c=>c.status==='paga'],todas:['Todas',()=>true]};
+    const filters=[...Object.entries(F).map(([k,[label,fn]])=>({k,label,n:String(s.cobrancas.filter(fn).length)})),{k:'rec',label:'Recebimentos',n:String(allPays.length)}].map(({k,label,n})=>{const on=s.filtro===k;return{label,n,bg:on?'var(--grad)':'var(--chip)',fg:on?'var(--onacc)':'var(--ink)',bd:on?'var(--ink)':'var(--divider)',pick:()=>this.setState({filtro:k})};});
+    const fl=rec?[]:s.cobrancas.filter(F[s.filtro][1]).sort(s.filtro==='pagas'?(a,b)=>(b.pagaEm||'').localeCompare(a.pagaEm||''):byV);
+    const flTot=fl.reduce((x,c)=>x+(c.status==='paga'?(somaPag(c)||c.valor):c.valor),0);
+    const recList=rec?allPays.map(({c,p})=>{const cl=this.cli(c.clienteId)||{nome:'Cliente removido'};const a=AV[hashN(cl.nome)%6];
+      return{nome:cl.nome,ini:ini(cl.nome),avBg:a[0],avFg:a[1],sub:`${fmtDL(p.data)}${p.forma?' · '+p.forma:''} · ${c.descricao}${c.parcelas>1?` ${c.parcela}/${c.parcelas}`:''}`,amt:money(p.valor),open:()=>this.setState({sheet:{t:'charge',id:c.id}})};}):[];
+    const filterSum=rec?`${allPays.length} ${plural(allPays.length,'recebimento','recebimentos')} · ${money(allPays.reduce((x,e)=>x+e.p.valor,0))}`:`${fl.length} ${plural(fl.length,'cobrança','cobranças')} · ${money(flTot)}`;
+
+    // clientes
+    const q=s.cliQ.trim().toLowerCase();
+    const cliList=s.clientes.filter(c=>!q||c.nome.toLowerCase().includes(q)).sort((a,b)=>a.nome.localeCompare(b.nome)).map(cl=>{
+      const op=ab.filter(c=>c.clienteId===cl.id);const tt=op.reduce((x,c)=>x+c.valor,0);const lt=op.some(c=>diff(t,c.venc)>0);const a=AV[hashN(cl.nome)%6];
+      return{nome:cl.nome,ini:ini(cl.nome),avBg:a[0],avFg:a[1],sub:cl.mensalidade?`Mensalidade ${money(cl.mensalidade)}, dia ${cl.dia}`:fmtFone(cl.fone),
+        amt:op.length?money(tt):'—',amtColor:lt?'var(--neg)':'var(--ink)',state:op.length?(lt?'Em atraso':`${op.length} em aberto`):'Em dia',open:()=>this.setState({sheet:{t:'client',id:cl.id}})};});
+
+    // meses
+    const md=new Date(now.getFullYear(),now.getMonth()+s.mOff,1);const mref=toStr(md).slice(0,7);
+    const ml=s.cobrancas.filter(c=>c.venc.slice(0,7)===mref).sort(byV);
+    const mAll=ml.reduce((x,c)=>x+tot(c),0);const mGot=ml.reduce((x,c)=>x+Math.min(somaPag(c),tot(c)),0);
+    const mLate=ml.filter(c=>c.status!=='paga'&&diff(t,c.venc)>0).reduce((x,c)=>x+resta(c),0);
+    const mPct=mAll?Math.round(mGot/mAll*100):0;
+
+    // sheet
+    const sh={isCharge:false,isClient:false,isNewSale:false,isNewClient:false,isPay:false,c:{},k:{},p:{}};
+    if(s.sheet){
+      if(s.sheet.t==='charge'){const c=s.cobrancas.find(x=>x.id===s.sheet.id);if(c){sh.isCharge=true;const it=this.item(c);const cl=this.cli(c.clienteId)||{};const i=this.info(c);const open=c.status!=='paga';
+        const pix=pixPayload(s.settings,c.valor,c.id);const pg=pagos(c);
+        const cp=c.compraId?s.compras.find(x=>x.id===c.compraId):null;let compraTxt='';
+        if(cp){const irm=s.cobrancas.filter(x=>x.compraId===cp.id);const r=irm.reduce((a,x)=>a+somaPag(x),0);const f=irm.reduce((a,x)=>a+resta(x),0);compraTxt=`Venda de ${money(cp.total)} em ${fmtDL(cp.data)}. Recebido ${money(r)}, falta ${money(f)}.`;}
+        sh.c={...it,fone:fmtFone(cl.fone),isOpen:open,meta:`${c.descricao}${c.parcelas>1?` · parcela ${c.parcela} de ${c.parcelas}`:''} · vence em ${fmtDL(c.venc)}`,etapaNome:open?`Mensagem: ${ETAPA[i.etapa==='paga'?'hoje':i.etapa].toLowerCase()}`:'',
+          msg:this.msg(c),pix:pix||'Cadastre sua chave Pix em Ajustes para gerar o código.',waHref:`https://wa.me/${this.waNum(cl)}?text=${encodeURIComponent(this.msg(c))}`,
+          sent:()=>this.sent(c.id),copy:()=>this.copy(c.id),toggle:()=>{open?this.openPay(c.id):this.reopen(c.id);},toggleLabel:open?'Recebi':'Desfazer último',hasToggle:open||pg.length>0,del:()=>this.del(c.id),
+          hist:(c.contatos||[]).map(x=>`${fmtD(x.data)} · cobrança enviada (${ETAPA[x.etapa]?ETAPA[x.etapa].split(' (')[0].toLowerCase():x.etapa})`),
+          hasHist:(c.contatos||[]).length>0,
+          pays:pg.map(p=>({txt:fmtDL(p.data)+(p.forma?' · '+p.forma:''),amt:money(p.valor),del:()=>this.removePay(c.id,p.id)})),hasPays:pg.length>0,
+          hasResto:open&&somaPag(c)>0,restoTxt:`Combinado ${money(tot(c))}, pago ${money(somaPag(c))}, falta ${money(resta(c))}`,
+          hasCompra:!!cp,compraTxt};}}
+      if(s.sheet.t==='client'){const cl=this.cli(s.sheet.id);if(cl){sh.isClient=true;const a=AV[hashN(cl.nome)%6];
+        const mine=s.cobrancas.filter(c=>c.clienteId===cl.id);const openC=mine.filter(c=>c.status!=='paga');
+        const saldo=openC.reduce((x,c)=>x+resta(c),0);const pago=mine.reduce((x,c)=>x+somaPag(c),0);
+        const rowOf=(c,label)=>{const i=this.info(c);const st=ST[i.etapa];return{head:false,row:true,title:'',hsub:'',desc:label,chip:i.label,chipBg:st[0],chipFg:st[1],amt:c.status==='paga'?money(somaPag(c)||c.valor):money(c.valor),open:()=>this.setState({sheet:{t:'charge',id:c.id}})};};
+        const headOf=(title,hsub)=>({head:true,row:false,title,hsub,desc:'',chip:'',chipBg:'',chipFg:'',amt:'',open:()=>{}});
+        const grupos=s.compras.filter(p=>p.clienteId===cl.id).sort((x,y)=>y.data.localeCompare(x.data));const rows=[];
+        grupos.forEach(p=>{const ps=mine.filter(c=>c.compraId===p.id).sort((x,y)=>(x.parcela||0)-(y.parcela||0)||x.venc.localeCompare(y.venc));if(!ps.length)return;
+          const r=ps.reduce((x,c)=>x+somaPag(c),0);rows.push(headOf(p.descricao,`Vendida em ${fmtDL(p.data)} · ${money(p.total)} · recebido ${money(r)}`));
+          ps.forEach(c=>rows.push(rowOf(c,c.parcelas>1?`Parcela ${c.parcela} de ${c.parcelas}`:c.descricao)));});
+        const av=mine.filter(c=>!c.compraId||!grupos.some(p=>p.id===c.compraId)).sort((x,y)=>y.venc.localeCompare(x.venc));
+        if(av.length){rows.push(headOf('Cobranças avulsas',''));av.forEach(c=>rows.push(rowOf(c,c.descricao)));}
+        const pays=mine.flatMap(c=>pagos(c).map(p=>({c,p}))).sort((x,y)=>y.p.data.localeCompare(x.p.data)).map(({c,p})=>({txt:fmtDL(p.data)+(p.forma?' · '+p.forma:''),desc:c.descricao+(c.parcelas>1?` ${c.parcela}/${c.parcelas}`:''),amt:money(p.valor)}));
+        sh.k={nome:cl.nome,ini:ini(cl.nome),avBg:a[0],avFg:a[1],info:fmtFone(cl.fone)+(cl.mensalidade?` · ${money(cl.mensalidade)}/mês`:''),waHref:`https://wa.me/${this.waNum(cl)}`,
+          extratoHref:`https://wa.me/${this.waNum(cl)}?text=${encodeURIComponent(this.extrato(cl))}`,hasExtrato:openC.length>0,
+          saldo:money(saldo),pago:money(pago),saldoColor:saldo>0?'var(--neg)':'var(--pos)',rows,empty:!mine.length,pays,hasPays:pays.length>0,newCharge:()=>this.openNewSale(cl.id)};}}
+      if(s.sheet.t==='pay'){const c=s.cobrancas.find(x=>x.id===s.sheet.id);if(c){sh.isPay=true;const it=this.item(c);
+        const v=parseMoney(s.pf.valor)||0;const r=resta(c);
+        sh.p={...it,falta:money(r),aviso:v>0&&v<r?`Vai ficar faltando ${money(r-v)} nesta cobrança.`:'',temAviso:v>0&&v<r};}}
+      if(s.sheet.t==='newSale')sh.isNewSale=true;
+      if(s.sheet.t==='newClient')sh.isNewClient=true;
+    }
+
+    // formulário da venda
+    const ft=parseMoney(s.f.total)||0;const fe=parseMoney(s.f.entrada)||0;const frest=Math.max(0,ft-fe);
+    const pv=s.f.parcs.map(p=>parseMoney(p.valor)||0);const single=s.f.parcs.length===1&&!pv[0];
+    const sum=single?frest:pv.reduce((a,b)=>a+b,0);
+    let note='',noteColor='var(--mut)';
+    if(ft){
+      if(fe>ft){note='A entrada passa do valor total.';noteColor='var(--neg)';}
+      else if(frest===0){note=`Venda paga inteira em ${s.f.data?fmtDL(s.f.data):'hoje'}.`;noteColor='var(--pos)';}
+      else if(sum===frest){note=s.f.parcs.length===1?`Falta receber ${money(frest)}.`:`Fechou: ${s.f.parcs.length} parcelas somam ${money(frest)}.`;noteColor='var(--pos)';}
+      else if(sum<frest){note=`Faltam ${money(frest-sum)} para fechar o total.`;noteColor='var(--warn)';}
+      else{note=`As parcelas passam ${money(sum-frest)} do total.`;noteColor='var(--neg)';}
+    }
+    const parcRows=s.f.parcs.map((p,i)=>({n:`${i+1}ª parcela`,valor:p.valor,venc:p.venc,ph:single&&frest>0?inp(frest):'0,00',canRm:s.f.parcs.length>1,
+      setValor:e=>this.setParc(i,'valor',e.target.value),setVenc:e=>this.setParc(i,'venc',e.target.value),rm:()=>this.rmParc(i)}));
+    const fc={};['cliente','desc','total','data','entrada','nome','fone','mensal','dia'].forEach(k=>{fc[k]=e=>this.setF(k,e.target.value);});
+    const setS=k=>e=>{const v=e.target.value;this.setState(st=>({settings:{...st.settings,[k]:v}}));};
+    const nav={};['hoje','cobrancas','clientes','meses','ajustes'].forEach(k=>{const on=s.tab===k;nav[k]={bg:on?'var(--ind)':'transparent',fg:on?'var(--ink)':'var(--mut)',fw:on?700:400,go:()=>this.goTab(k)};});
+    const titles={hoje:'Hoje',cobrancas:'Cobranças',clientes:'Clientes',meses:'Meses',ajustes:'Ajustes'};
+    const temas=[['dark','Escuro'],['light','Claro'],['auto','Automático']].map(([k,label])=>{const on=(s.settings.theme||'dark')===k;return{label,bg:on?'var(--grad)':'var(--chip)',fg:on?'var(--onacc)':'var(--ink)',pick:()=>this.setState(st=>({settings:{...st.settings,theme:k}}))};});
+    const formas=FORMAS.map(fm=>{const on=s.pf.forma===fm;return{label:fm,bg:on?'var(--grad)':'var(--chip)',fg:on?'var(--onacc)':'var(--ink)',pick:()=>this.setState(st=>({pf:{...st.pf,forma:fm}}))};});
+    const setPf=k=>e=>{const v=e.target.value;this.setState(st=>({pf:{...st.pf,[k]:v},err:''}));};
+
+    return{
+      showChrome:!s.real,outerStyle:s.real?'min-height:100dvh;display:block':'min-height:100vh;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:48px;padding:32px 24px',
+      frameStyle:s.real?'width:100%;height:100dvh;background:var(--bg);position:relative;overflow:hidden;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)':'width:392px;height:844px;border-radius:44px;border:10px solid #111318;background:var(--bg);position:relative;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 30px 60px -20px rgba(0,0,0,.7);flex:none',
+      clock:s.clock,scrollRef:this.scrollRef,isHoje:s.tab==='hoje',notHoje:s.tab!=='hoje',isCob:s.tab==='cobrancas',isCli:s.tab==='clientes',isMes:s.tab==='meses',isAju:s.tab==='ajustes',
+      title:titles[s.tab],dateLabel:`${cap(DIAS[now.getDay()])}, ${now.getDate()} de ${MESES[now.getMonth()]}`,
+      greeting:`${h<12?'Bom dia':h<18?'Boa tarde':'Boa noite'}${nome?', '+nome:''}!`,total:money(total),
+      hasLate:late.length>0,noLate:!late.length&&ab.length>0,lateLabel:`${late.length} ${plural(late.length,'atrasada','atrasadas')}, ${money(late.reduce((x,c)=>x+c.valor,0))}`,
+      goLate:()=>{this.setState({filtro:'atrasadas'});this.goTab('cobrancas');},
+      hasWeek:week.length>0,weekLabel:`${week.length} ${plural(week.length,'vence','vencem')} nos próximos 7 dias`,
+      hasMonth:cob>0,monthPct:`${cob?Math.round(got/cob*100):0}%`,monthName:cap(MESES[now.getMonth()]),monthGot:money(got),monthAll:money(cob),
+      showSetup:steps.some(x=>x.todo),steps,loadDemo:()=>this.loadDemo(),wipe:()=>this.wipe(),
+      showBackup:(s.clientes.length>0||s.cobrancas.length>0)&&(bd==null||bd>=14),backupMsg:bd==null?'Você ainda não fez backup. Se trocar de celular ou limpar o navegador, perde tudo.':`Seu último backup foi há ${bd} dias.`,
+      doBackup:()=>this.enviarBackup(),doCopy:()=>this.copiarBackup(),lastBackupTxt:lb?`Último backup: ${fmtDL(lb)}`:'Você ainda não fez backup.',
+      onFile:e=>{const fl2=e.target.files&&e.target.files[0];e.target.value='';this.importar(fl2);},
+      hasCharges:s.cobrancas.length>0,cobrar:cobrar.map(c=>this.item(c)),hasCobrar:cobrar.length>0,noCobrar:!cobrar.length,cobrarCount:String(cobrar.length),
+      busca:s.busca,setBusca:e=>this.setState({busca:e.target.value}),buscaRes,buscaMsg,buscaNada:!!buscaMsg,
+      hasProx:prox.length>0,prox:prox.map(c=>this.item(c)),
+      filters,cobList:fl.map(c=>this.item(c)),cobEmpty:rec?!allPays.length:!fl.length,filterSum,isRec:rec,recList,
+      cliQ:s.cliQ,setCliQ:e=>this.setState({cliQ:e.target.value}),cliList,cliEmpty:!cliList.length,
+      mes:{label:`${cap(MESES[md.getMonth()])} ${md.getFullYear()}`,dash:`${(mPct/100*251.3).toFixed(1)} 251.3`,pct:`${mPct}%`,got:money(mGot),open:money(mAll-mGot),late:money(mLate),list:ml.map(c=>this.item(c)),empty:!ml.length},
+      prevMonth:()=>this.setState(x=>({mOff:x.mOff-1})),nextMonth:()=>this.setState(x=>({mOff:x.mOff+1})),
+      set:s.settings,setNome:setS('nome'),setCidade:setS('cidade'),setPixTipo:setS('pixTipo'),setPixChave:setS('pixChave'),
+      toggleCent:()=>this.setState(x=>({settings:{...x.settings,centavos:!x.settings.centavos}})),cent:{track:s.settings.centavos?'var(--pos)':'var(--divider)',knob:s.settings.centavos?'translateX(20px)':'none'},
+      regua:[['lembrete','2 dias antes','Lembrete gentil'],['hoje','No dia','Aviso de vencimento'],['atraso','3 dias depois','Atraso leve'],['firme','7 dias depois','Atraso firme, repete a cada 7 dias']].map(([e,quando,nome])=>({quando,nome,bg:ST[e][0],fg:ST[e][1]})),
+      showFab:['hoje','cobrancas','clientes'].includes(s.tab)&&!s.sheet,fabLabel:s.tab==='clientes'?'Novo cliente':'Nova venda',
+      fabGo:()=>s.tab==='clientes'?this.openNewClient():this.openNewSale(),
+      nav,snack:{on:!!s.snack,msg:s.snack?s.snack.msg:'',canUndo:!!(s.snack&&s.snack.undo),undo:()=>s.snack&&s.snack.undo&&s.snack.undo()},
+      sheetOn:!!s.sheet,closeSheet:()=>this.setState({sheet:null}),sh,
+      f:s.f,fc,cliOpts:[...s.clientes].sort((a,b)=>a.nome.localeCompare(b.nome)).map(c=>({id:c.id,nome:c.nome})),
+      parcRows,hasRest:ft>0&&frest>0,restTxt:money(frest),addParc:()=>this.addParc(),divide:()=>this.divide(),
+      fNote:!!note,fNoteText:note,fNoteColor:noteColor,
+      pf:s.pf,setPfValor:setPf('valor'),setPfData:setPf('data'),formas,temas,themeIsDark:document.documentElement.getAttribute('data-theme')!=='light',themeIsLight:document.documentElement.getAttribute('data-theme')==='light',toggleTheme:()=>this.setState(st=>({settings:{...st.settings,theme:document.documentElement.getAttribute('data-theme')==='light'?'dark':'light'}})),confirmPay:()=>this.confirmPay(),
+      pickContact:()=>this.pickContact(),hasTelOpts:s.f.telOpts.length>0,telOpts:s.f.telOpts.map(tl=>({txt:fmtFone(tl),pick:()=>this.setF('fone',fmtFone(tl))})),
+      quickClient:()=>this.openNewClient(),createSale:()=>this.createSale(),createClient:()=>this.createClient(),
+      fErr:!!s.err,fErrText:s.err
+    };
+  }
+}
+</script>
+</body>
+</html>
